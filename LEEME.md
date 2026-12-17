@@ -1,6 +1,6 @@
-# Rumbo a la certificación · web
+# CertiClaude · Rumbo a la certificación
 
-Proyecto de Vercel ya creado: **rumbo-certificacion** (cuenta diegoferrua), con su almacenamiento Blob conectado.
+Proyecto de Vercel: **certiclaude**, con almacenamiento Vercel Blob conectado.
 
 ## Publicar (3 comandos, requiere Node 18+)
 
@@ -8,11 +8,12 @@ Proyecto de Vercel ya creado: **rumbo-certificacion** (cuenta diegoferrua), con 
     npx vercel login
     npx vercel deploy --prod
 
-`vercel login` abre el navegador: entra con diego.ferrua@gmail.com.
+`vercel login` abre el navegador para autenticarte en tu cuenta de Vercel.
 La carpeta oculta `.vercel` ya apunta al proyecto, así que no pregunta nada más.
 
 ## Qué hay dentro
-- `index.html`: portada arcade con login por apodo y ranking.
+- `index.html`: portada arcade de CertiClaude con login por apodo, ranking y créditos.
 - `clases.html`: láminas de Associate (93) y Architect (50).
 - `practica.html`: simulacros (100 preguntas Associate, 200 Architect).
+- `fotos/`: retratos optimizados para la sección de créditos.
 - `api/`: login, puntajes y ranking (guardados en Vercel Blob).

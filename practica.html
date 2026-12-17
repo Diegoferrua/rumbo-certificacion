@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rumbo a la certificación</title>
+<title>CertiClaude · Práctica y simulacros</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
 /* VOICE: a friendly study hall that welcomes first, then teaches; Spanish everywhere, English only in exam items.
@@ -33,43 +33,51 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:30;background:var(--navy);color:var(--paper);display:flex;align-items:center;gap:12px;padding:8px max(2vw,14px);min-height:58px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:4px 0}
-.logo b{font:600 16px Rubik,sans-serif}.logo small{display:block;font-size:12px;color:#c9d3e0;text-align:left}
+.top{position:sticky;top:0;z-index:30;background:var(--navy);color:var(--paper);display:flex;align-items:center;gap:8px 12px;padding:8px max(2vw,14px);min-height:58px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:4px 0;min-height:44px}
+.logo b{font:600 16px Rubik,sans-serif;display:block;text-align:left}.logo small{display:block;font-size:12px;color:#c9d3e0;text-align:left}
 .top .sp{flex:1}
-.tnav{display:flex;gap:4px}
-.tnav button{background:none;border:0;color:#c9d3e0;padding:8px 12px;border-radius:8px;min-height:40px;font-weight:500}
+.tnav{display:flex;gap:4px;flex-wrap:wrap}
+.tnav button{background:none;border:0;color:#c9d3e0;padding:8px 12px;border-radius:8px;min-height:44px;font-weight:500}
 .tnav button:hover,.tnav button.on{background:var(--navy2);color:#fff}
-.timer{font-variant-numeric:tabular-nums;font-weight:600;background:var(--navy2);padding:7px 12px;border-radius:9px}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;background:var(--navy2);padding:8px 12px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center}
 .timer.warn{background:#7a2e22}
-.tbtn{background:var(--salmon);color:var(--navy);border:0;border-radius:9px;padding:8px 12px;font-weight:600;min-height:40px}
-.arc{text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-right:6px}.arc span{color:#ffd166;font-weight:700}
-#arcBanner{max-width:860px;margin:18px auto 0;padding:0 20px}#arcBanner .in{background:#0f1726;color:#f6f3ec;border:2px solid #f2a58f;border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}#arcBanner b{font-size:22px;color:#ffd166}#arcBanner a{color:#f2a58f;font-weight:600;margin-left:auto}
-#gate{position:fixed;inset:0;z-index:200;background:rgba(8,12,22,.78);display:flex;align-items:center;justify-content:center;padding:18px}
-#gate .box{width:min(520px,100%);background:#0f1726;color:#f6f3ec;border:2px solid #f2a58f;border-radius:18px;padding:26px;box-shadow:0 0 0 5px rgba(242,165,143,.12),0 24px 60px rgba(0,0,0,.5);font-family:Inter,system-ui,sans-serif}
+.tbtn{background:var(--salmon);color:var(--navy);border:0;border-radius:9px;padding:8px 12px;font-weight:600;min-height:44px}
+.arc{text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-right:2px;min-height:44px}.arc span{color:#ffd166;font-weight:700}
+#arcBanner{max-width:900px;margin:18px auto 0;padding:0 max(3vw,16px)}#arcBanner .in{background:#0f1726;color:#f6f3ec;border:2px solid #f2a58f;border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}#arcBanner b{font-size:22px;color:#ffd166}#arcBanner a{color:#f2a58f;font-weight:600;margin-left:auto}
+#gate{position:fixed;inset:0;z-index:200;background:rgba(8,12,22,.78);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+#gate .box{width:min(520px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:#0f1726;color:#f6f3ec;border:2px solid #f2a58f;border-radius:18px;padding:clamp(18px,4vw,26px);box-shadow:0 0 0 5px rgba(242,165,143,.12),0 24px 60px rgba(0,0,0,.5);font-family:"Public Sans",system-ui,sans-serif}
 #gate .k{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#ffd166;margin:0 0 6px}
-#gate h3{margin:0 0 4px;font-size:24px}#gate .sub{margin:0 0 18px;color:#a9b6c9;font-size:14px;line-height:1.5}
-#gate input{width:100%;font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;background:#0b1220;color:#ffd166;border:2px solid #2b3b58;border-radius:12px;padding:14px;outline:none}
+#gate h3{margin:0 0 6px;font:700 clamp(20px,4vw,24px)/1.2 Rubik,system-ui,sans-serif}#gate .sub{margin:0 0 18px;color:#a9b6c9;font-size:14px;line-height:1.5}
+#gate input{width:100%;font:700 clamp(16px,5vw,22px) ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;background:#0b1220;color:#ffd166;border:2px solid #2b3b58;border-radius:12px;padding:14px;min-height:50px;outline:none}
 #gate input:focus{border-color:#ffd166}
 #gate .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-#gate .chips button{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.06em;background:#18243a;color:#f6f3ec;border:1px solid #2b3b58;border-radius:99px;padding:8px 12px;cursor:pointer}
+#gate .chips button{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.06em;background:#18243a;color:#f6f3ec;border:1px solid #2b3b58;border-radius:99px;padding:8px 12px;min-height:38px;cursor:pointer}
 #gate .chips button:hover{border-color:#f2a58f;color:#f2a58f}
 #gate .row{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
-#gate .go{font:800 15px ui-monospace,Menlo,monospace;letter-spacing:.1em;background:#b8452e;color:#fff;border:0;border-radius:12px;padding:14px 20px;cursor:pointer}
+#gate .go{font:800 15px ui-monospace,Menlo,monospace;letter-spacing:.1em;background:#b8452e;color:#fff;border:0;border-radius:12px;padding:12px 20px;min-height:46px;cursor:pointer}
 #gate .go:disabled{opacity:.5}
-#gate .ln{background:none;border:0;color:#a9b6c9;text-decoration:underline;cursor:pointer;font:14px Inter,sans-serif;padding:0}
+#gate .ln{background:none;border:0;color:#a9b6c9;text-decoration:underline;cursor:pointer;font:14px "Public Sans",system-ui,sans-serif;padding:6px 2px;min-height:44px;display:inline-flex;align-items:center}
 #gate .msg{min-height:20px;margin-top:10px;font-size:14px;color:#a9b6c9}#gate .msg.err{color:#ff8a80}
-#gate .me{font:800 30px ui-monospace,Menlo,monospace;color:#ffd166;letter-spacing:.06em;margin:6px 0 2px}
+#gate .me{font:800 clamp(22px,6vw,30px) ui-monospace,Menlo,monospace;color:#ffd166;letter-spacing:.06em;margin:6px 0 2px;overflow-wrap:anywhere}
 #gate .blink{animation:gb 1s steps(2) infinite}@keyframes gb{50%{opacity:0}}
-.tghost{background:none;border:1px solid #3b4f70;color:#e9edf3;border-radius:9px;padding:8px 12px;min-height:40px}
-@media (max-width:760px){.logo span{display:none}.tnav button{padding:6px 8px;font-size:14px}}
+.tghost{background:none;border:1px solid #3b4f70;color:#e9edf3;border-radius:9px;padding:8px 12px;min-height:44px}
+@media (max-width:760px){
+  .logo small{display:none}
+  .top .sp{display:none}
+  .top{justify-content:space-between}
+  .tnav{width:100%;order:5;border-top:1px solid rgba(255,255,255,.1);padding-top:6px}
+  .tnav button{flex:1 1 auto;padding:6px 8px;font-size:14px}
+  #fsBtn{display:none!important}
+  #arcBanner a{margin-left:0}
+}
 </style>
 <script>try{const c=new URLSearchParams(location.search).get("cert");if(c==="arch"||c==="assoc")localStorage.setItem("rumbo_cert",JSON.stringify(c))}catch(e){}</script>
 <header class="top">
-  <button class="logo" data-go="inicio" aria-label="Portada"><svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#f2a58f"/><path d="M8 22 L14 14 L18 18 L24 9" stroke="#1b2a41" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2.6" fill="#1b2a41"/></svg><span><b>Rumbo a la certificación</b><small>Claude Certified Associate y Architect · Foundations</small></span></button>
+  <button class="logo" data-go="inicio" aria-label="Portada de CertiClaude"><svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#f2a58f"/><path d="M8 22 L14 14 L18 18 L24 9" stroke="#1b2a41" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2.6" fill="#1b2a41"/></svg><span><b>CertiClaude</b><small>Rumbo a la certificación · Associate y Architect</small></span></button>
   <div class="sp"></div>
   <a class="tghost arc" href="/" title="Portada arcade y ranking">🕹 Arcade<span id="pchip"></span></a>
-  <nav class="tnav" id="tnav"><button data-go="inicio">Inicio</button><button data-go="m1">Formación</button><button data-go="examen">Examen de práctica</button></nav>
+  <nav class="tnav" id="tnav"><button data-go="inicio">Inicio</button><button data-go="m1">Formación</button><button data-go="examen">Examen</button></nav>
   <span class="timer hide" id="timer">--:--</span>
   <button class="tghost hide" id="fsBtn">Pantalla completa</button>
   <button class="tghost hide" id="quitBtn">Salir</button>
@@ -85,8 +93,8 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero .btn{border:0;font-size:16px;padding:12px 20px}
 .hero .btn.ghost{background:var(--navy2);color:#fff}
-.route{position:relative;aspect-ratio:1/0.82;width:100%}
-.route svg{position:absolute;inset:0;width:100%;height:100%}
+.route{position:relative;aspect-ratio:1/0.82;width:100%;max-width:520px;margin:0 auto}
+.route svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--panel);border-bottom:1px solid var(--line)}
 .facts div{padding:22px max(2vw,16px);border-right:1px solid var(--line)}
 .facts div:last-child{border-right:0}
@@ -114,15 +122,15 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 <main id="vHome">
   <section class="hero">
     <div>
-      <div class="kick">Iniciativa de upskilling · Claude Certified Associate Foundations</div>
-      <h1>Rumbo al upskilling y la certificación</h1>
+      <div class="kick">CertiClaude · Claude Certified Associate y Architect Foundations</div>
+      <h1>CertiClaude: rumbo a la certificación</h1>
       <p>Aprende tópico por tópico con la guía en láminas, pregúntale al tutor cuando algo no cierre y mide tu avance con preguntas como las del examen real.</p>
       <div class="cta"><button class="btn pri" id="startBtn">Empezar la formación</button><button class="btn ghost" data-go="examen">Ir al examen de práctica</button></div>
     </div>
     <div class="route" aria-hidden="true"><svg id="routeSvg" viewBox="0 0 520 426"></svg></div>
   </section>
   <section class="facts">
-    <div><b>8</b><span>tópicos con láminas y refuerzo</span></div>
+    <div><b>9</b><span>tópicos con láminas y refuerzo</span></div>
     <div><b>93</b><span>láminas de la guía de estudio</span></div>
     <div><b>100</b><span>preguntas tipo examen, en inglés</span></div>
     <div><b id="hPct">0 %</b><span>de tu ruta completada</span></div>
@@ -225,14 +233,14 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 .qwrap{max-width:860px}
 .qwrap h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}
 .qwrap .lead{color:var(--soft);margin:0 0 18px}
-.qitem{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
-.qh{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.qitem{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,20px);margin-bottom:14px}
+.qh{display:flex;gap:8px 10px;align-items:center;margin-bottom:10px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
 .pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--teal-bg);color:var(--teal)}
 .pill.mm{background:var(--accent-bg);color:var(--accent)}
-.qtext{font-size:18px;font-weight:500;margin:0;line-height:1.5}
+.qtext{font-size:clamp(16px,2.2vw,18px);font-weight:500;margin:0;line-height:1.5;overflow-wrap:break-word}
 .es{font-style:italic;color:var(--soft);font-size:15px;margin:8px 0 0;border-left:3px solid var(--accent);padding-left:12px}
 .opts{display:flex;flex-direction:column;gap:9px;margin-top:16px}
-.opt{display:flex;gap:12px;text-align:left;align-items:flex-start;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:44px;width:100%;font-size:16px}
+.opt{display:flex;gap:12px;text-align:left;align-items:flex-start;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:44px;width:100%;font-size:clamp(14.5px,2vw,16px);overflow-wrap:break-word}
 .opt:hover:not(:disabled){border-color:var(--soft)}
 .opt .k{flex:none;width:28px;height:28px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:13px}
 .opt.sel{border-color:var(--ink)}.opt.sel .k{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -249,34 +257,45 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 
 <!-- ======================= EXAMEN DE PRÁCTICA ======================= -->
 <style>
-.exam{max-width:900px;margin:0 auto;padding:30px max(3vw,16px) 120px}
-.certs{display:flex;gap:10px;margin:0 0 20px;flex-wrap:wrap}.certs button{font:inherit;text-align:left;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px;display:flex;flex-direction:column;gap:2px;min-width:220px;color:var(--ink)}.certs button span{font-size:13px;color:var(--soft)}.certs button.on{background:var(--navy);border-color:var(--navy);color:var(--paper)}.certs button.on span{color:#c9d3e0}.scen{display:inline-block;font-size:13px;color:var(--teal);background:rgba(31,92,96,.08);border-radius:99px;padding:4px 12px;margin:2px 0 10px}
+.exam{max-width:900px;margin:0 auto;padding:clamp(18px,3.5vw,30px) max(3vw,14px) 130px}
+.certs{display:flex;gap:10px;margin:0 0 20px;flex-wrap:wrap}.certs button{font:inherit;text-align:left;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:2px;flex:1 1 220px;min-width:0;min-height:52px;color:var(--ink)}.certs button span{font-size:13px;color:var(--soft)}.certs button.on{background:var(--navy);border-color:var(--navy);color:var(--paper)}.certs button.on span{color:#c9d3e0}.scen{display:inline-block;font-size:13px;color:var(--teal);background:rgba(31,92,96,.08);border-radius:99px;padding:4px 12px;margin:2px 0 10px;max-width:100%}
 .modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:22px 0}
-.mcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,24px);display:flex;flex-direction:column;gap:10px}
 .mcard.full{background:var(--navy);color:var(--paper);border-color:var(--navy)}.mcard.full p,.mcard.full li{color:#c9d3e0}
-.mcard h3{font-size:26px}.mcard p{margin:0;color:var(--soft)}
-.mcard ul{margin:0;padding:0;list-style:none;display:flex;gap:16px;font-size:14px;color:var(--soft);flex-wrap:wrap}
+.mcard h3{font-size:clamp(21px,3vw,26px)}.mcard p{margin:0;color:var(--soft)}
+.mcard ul{margin:0;padding:0;list-style:none;display:flex;gap:12px 16px;font-size:14px;color:var(--soft);flex-wrap:wrap}
 .mcard .btn{align-self:flex-start;margin-top:6px}
-.chk{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--soft)}.chk label{display:flex;gap:8px;align-items:center}
-.chk input{accent-color:var(--accent);width:18px;height:18px}
+.chk{display:flex;gap:12px 18px;flex-wrap:wrap;font-size:15px;color:var(--soft)}.chk label{display:flex;gap:8px;align-items:center;min-height:44px}
+.chk input{accent-color:var(--accent);width:20px;height:20px;flex:none}
 .bank{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--soft);margin-top:18px;flex-wrap:wrap}
-.meter{width:180px;height:6px;border-radius:6px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--teal)}
-.link{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;font-size:14px}
-.prog{height:4px;background:var(--line);border-radius:4px;margin-bottom:22px;overflow:hidden}.prog i{display:block;height:100%;background:var(--accent);transition:width .3s}
-.ebar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--line)}
-.ebar .in{max-width:900px;margin:0 auto;padding:12px max(3vw,16px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ebar .sp{flex:1}
+.meter{width:min(180px,100%);height:6px;border-radius:6px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--teal)}
+.link{background:none;border:0;color:var(--accent);text-decoration:underline;padding:6px 0;min-height:44px;font-size:14px}
+.prog{height:4px;background:var(--line);border-radius:4px;margin-bottom:20px;overflow:hidden}.prog i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.ebar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+.ebar .in{max-width:900px;margin:0 auto;padding:10px max(3vw,14px);display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}.ebar .sp{flex:1}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 20px}
 .stats div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stats b{display:block;font:700 28px Rubik,sans-serif}.stats span{font-size:13px;color:var(--soft)}
 .jump{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
 .jump button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--soft);min-height:44px}
 .jump b{color:var(--ink)}
-.res{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
-.big{font:700 64px Rubik,sans-serif;color:var(--accent);line-height:1}.big small{display:block;font:400 14px "Public Sans",sans-serif;color:var(--soft);margin-top:6px}
-.drow{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:12px;align-items:center;font-size:14px;margin-top:10px}
+.res{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px)}
+.big{font:700 clamp(44px,9vw,64px) Rubik,sans-serif;color:var(--accent);line-height:1}.big small{display:block;font:400 14px "Public Sans",sans-serif;color:var(--soft);margin-top:6px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:8px 12px;align-items:center;font-size:14px;margin-top:10px}
 .drow .tr{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.drow .tr i{display:block;height:100%}
 .drow b{text-align:right}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px}
-@media (max-width:700px){.modes,.res,.stats{grid-template-columns:minmax(0,1fr)}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 14px}
+@media (max-width:700px){
+  .modes,.res,.stats{grid-template-columns:minmax(0,1fr)}
+  .exam{padding-bottom:164px}
+  .ebar .sp{display:none}
+  .ebar .in{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ebar .in .btn{width:100%;justify-content:center;padding:8px 10px;font-size:14px}
+  #ePrev{order:3}#eNext{order:4}#eLang{order:1}#eFlag{order:2}
+}
+@media (max-width:520px){
+  .drow{grid-template-columns:minmax(0,1fr) 48px}
+  .drow>span{grid-column:1/-1}
+}
 </style>
 <main id="vExam" class="hide"><div id="arcBanner"></div><div class="exam" id="examBox"></div></main>
 <div class="ebar hide" id="ebar"><div class="in">
@@ -438,13 +457,13 @@ function drawHome(){
   $("hPct").textContent=allPct()+" %";
   $("mods").innerHTML=TOPICS.map(t=>`<button class="mod" data-go="${t.id}"><span class="num">Tópico ${t.n} · ${slidesOf(t).length} láminas</span><h3>${esc(t.t)}</h3><span>${esc(t.d)}</span><div class="bar"><i style="width:${topicPct(t)}%"></i></div></button>`).join("")
    +`<button class="mod exam" data-go="examen"><span class="num">Meta final</span><h3>Examen de práctica</h3><span>Associate y Architect: 30 o 60 preguntas en inglés, con cronómetro y resultados por dominio.</span></button>`;
-  const pts=[[60,370],[150,330],[110,250],[220,215],[330,250],[420,190],[340,120],[230,95],[330,40]];
+  const pts=[[56,372],[142,342],[236,316],[130,256],[240,224],[362,246],[448,184],[344,130],[226,102],[336,44]];
   const done=TOPICS.map(t=>topicPct(t)>=100);
   let d=`M${pts[0][0]} ${pts[0][1]}`; for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];d+=` C${x0} ${(y0+y1)/2} ${x1} ${(y0+y1)/2} ${x1} ${y1}`}
-  $("routeSvg").innerHTML=`<path d="${d}" fill="none" stroke="#3b4f70" stroke-width="16" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#f2a58f" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>`
-   +pts.slice(0,8).map(([x,y],i)=>`<g><circle cx="${x}" cy="${y}" r="21" fill="${done[i]?"#7cc4c0":"#f6f3ec"}" stroke="#1b2a41" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-weight="600" font-size="17" fill="#1b2a41">${i}</text></g>`).join("")
-   +`<g transform="translate(330 40)"><circle r="30" fill="#f2a58f"/><path d="M-12 -2 L-3 8 L14 -10" stroke="#1b2a41" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-     <text x="372" y="46" font-family="Rubik,Arial,sans-serif" font-weight="600" font-size="17" fill="#f6f3ec">Examen</text><text x="22" y="410" font-family="Public Sans,Arial,sans-serif" font-size="14" fill="#c9d3e0">Inicio de la ruta</text>`;
+  $("routeSvg").innerHTML=`<path d="${d}" fill="none" stroke="#3b4f70" stroke-width="15" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#f2a58f" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>`
+   +pts.slice(0,9).map(([x,y],i)=>`<g><circle cx="${x}" cy="${y}" r="19" fill="${done[i]?"#7cc4c0":"#f6f3ec"}" stroke="#1b2a41" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-weight="600" font-size="16" fill="#1b2a41">${i}</text></g>`).join("")
+   +`<g transform="translate(336 44)"><circle r="28" fill="#f2a58f"/><path d="M-11 -2 L-2 8 L13 -9" stroke="#1b2a41" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+     <text x="374" y="50" font-family="Rubik,Arial,sans-serif" font-weight="600" font-size="17" fill="#f6f3ec">Examen</text><text x="22" y="412" font-family="Public Sans,Arial,sans-serif" font-size="14" fill="#c9d3e0">Inicio de la ruta</text>`;
 }
 $("startBtn").onclick=()=>{const t=TOPICS.find(t=>topicPct(t)<100)||TOPICS[0];location.hash=t.id};
 
@@ -579,6 +598,8 @@ function quotas(n){const QQ=XQ(),ks=Object.keys(XD()),wt=k=>CERT==="arch"?W_AR[k
   let left=n-raw.reduce((s,r)=>s+r.f,0);raw.slice().sort((a,b)=>b.r-a.r).slice(0,left).forEach(r=>r.f++);return Object.fromEntries(raw.map(r=>[r.k,r.f]))}
 function pick(n){const qt=quotas(n);let out=[];for(const k in qt){out=out.concat(shuf(XQ().filter(q=>q.d===k)).sort((a,b)=>(seenQ[a.id]||0)-(seenQ[b.id]||0)).slice(0,qt[k]))}return shuf(out)}
 function drawExamHome(){
+  window._rumboAttempt=(window._rumboAttempt||0)+1;
+  $("arcBanner").innerHTML="";
   const QQ=XQ(),AR=CERT==="arch",fresh=QQ.filter(q=>!seenQ[q.id]).length;
   $("examBox").innerHTML=`<div class="certs" role="tablist"><button class="${AR?"":"on"}" data-cert="assoc"><b>Associate</b><span>Foundations · ${Q.length} preguntas</span></button><button class="${AR?"on":""}" data-cert="arch"><b>Architect</b><span>Foundations · ${QA.length} preguntas por escenario</span></button></div><div class="dom">Meta final · ${AR?"Claude Certified Architect":"Claude Certified Associate"}</div><h2 style="font-size:clamp(28px,3.4vw,42px)">Examen de práctica</h2>
   <p class="lead" style="color:var(--soft);max-width:680px">${AR?"Cada pregunta vive en uno de los seis escenarios del examen Architect (soporte, Claude Code, multiagente, productividad, CI/CD y extracción), con los pesos oficiales por dominio. ":""}Simula el examen real: preguntas en inglés, cronómetro y sin ver respuestas hasta el final. Si una pregunta se te complica, el botón «Ver en español» muestra la traducción.</p>
@@ -593,12 +614,15 @@ function drawExamHome(){
   $("resetQ").onclick=()=>{if(window.confirmReset){XQ().forEach(q=>delete seenQ[q.id]);store.set("rumbo_seenQ",seenQ);window.confirmReset=0;drawExamHome()}else{window.confirmReset=1;$("resetQ").textContent="Pulsa otra vez para confirmar"}};
 }
 $("examBox").addEventListener("click",e=>{const m=e.target.closest("[data-mode]");if(m){const md=m.dataset.mode;window.rumboGate?window.rumboGate(md,CERT,()=>startExam(md)):startExam(md)}});
-function startExam(mode){
-  const fs=$("optFs")?.checked, gl=$("optGl")?.checked!==false, md=MODES[mode];
+function startExam(mode,opts){
+  const fs=opts?!!opts.optFs:($("optFs")?$("optFs").checked:false);
+  const gl=opts?opts.optGl!==false:($("optGl")?$("optGl").checked:true);
+  const md=MODES[mode];
   const items=pick(md.n).map(q=>({q,ord:shuf(q.o.map((_,i)=>i)),sel:[],flag:false}));
   items.forEach(it=>seenQ[it.q.id]=(seenQ[it.q.id]||0)+1); store.set("rumbo_seenQ",seenQ);
+  const attemptId=(window._rumboAttempt=(window._rumboAttempt||0)+1);
   $("arcBanner").innerHTML="";
-  E={mode,cert:CERT,items,i:0,end:Date.now()+md.min*60000,t0:Date.now(),done:false,stage:"q",gl};
+  E={mode,cert:CERT,items,i:0,end:Date.now()+md.min*60000,t0:Date.now(),done:false,stage:"q",gl,optGl:gl,optFs:fs,attemptId};
   eEs=false; if(fs) setFs(true); show("exam"); drawExam(); clearInterval(window._tk); window._tk=setInterval(tick,1000); tick();
 }
 function tick(){if(!E||E.done)return;const ms=Math.max(0,E.end-Date.now());$("timer").textContent=`${Math.floor(ms/60000)}:${String(Math.floor(ms/1000)%60).padStart(2,"0")}`;$("timer").classList.toggle("warn",ms<600000);if(ms<=0)finish(true)}
@@ -632,9 +656,10 @@ function drawReview(){
 function finish(timeout){
   E.done=true; clearInterval(window._tk); setFs(false); $("ebar").classList.add("hide");
   let ok=0;const per={};E.items.forEach(it=>{const c=it.sel.length===it.q.a.length&&it.q.a.every(x=>it.sel.includes(x));it.ok=c;if(c)ok++;(per[it.q.d]=per[it.q.d]||{n:0,ok:0}).n++;if(c)per[it.q.d].ok++});
-  E.score={ok,pct:Math.round(100*ok/E.items.length),min:Math.round((Date.now()-E.t0)/60000),timeout,per};
+  const maxSecs=MODES[E.mode].min*60, rawSecs=Math.max(0,Math.round((Date.now()-E.t0)/1000)), secs=Math.min(rawSecs,maxSecs);
+  E.score={ok,pct:Math.round(100*ok/E.items.length),min:Math.min(Math.round(secs/60),MODES[E.mode].min),timeout,per};
   show("exam"); drawResults();
-  window.onRumboFinish&&window.onRumboFinish({cert:E.cert,mode:E.mode,ok,n:E.items.length,secs:Math.round((Date.now()-E.t0)/1000)});
+  window.onRumboFinish&&window.onRumboFinish({cert:E.cert,mode:E.mode,ok,n:E.items.length,secs,attemptId:E.attemptId});
 }
 function drawResults(){
   const {ok,pct,min,timeout,per}=E.score, L="ABCDE";
@@ -649,11 +674,11 @@ function drawResults(){
      <div class="opts">${it.ord.map((oi,j)=>`<div class="opt ${q.a.includes(oi)?"right":it.sel.includes(oi)?"wrong":""}"><span class="k">${L[j]}</span><span>${esc(q.o[oi])}${eEs?`<small>${esc(q.oe[oi])}</small>`:""}${it.sel.includes(oi)?` <small>· tu respuesta</small>`:""}</span></div>`).join("")}</div>
      <div class="fb"><b>Por qué:</b> ${esc(q.xe)}</div></div>`}).join("")||"<p>No hay preguntas con este filtro.</p>"}
    <div class="ctrl"><button class="btn" data-go="inicio">Volver al inicio</button><button class="btn pri" id="again">Nuevo intento con otras preguntas</button></div>`;
-  $("again").onclick=()=>{const m=E.mode;E=null;startExam(m)};
+  $("again").onclick=()=>{const m=E.mode, opts={optGl:E.optGl,optFs:E.optFs};E=null;startExam(m,opts)};
   $("resLang").onclick=()=>{eEs=!eEs;drawResults()};
   $("examBox").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filt=b.dataset.f;drawResults()});
 }
-$("quitBtn").onclick=()=>{if($("quitBtn").dataset.c){E.done=true;clearInterval(window._tk);setFs(false);E=null;$("quitBtn").textContent="Salir";delete $("quitBtn").dataset.c;location.hash="examen";route()}else{$("quitBtn").dataset.c=1;$("quitBtn").textContent="¿Salir? Se pierde el intento";setTimeout(()=>{$("quitBtn").textContent="Salir";delete $("quitBtn").dataset.c},4000)}};
+$("quitBtn").onclick=()=>{if($("quitBtn").dataset.c){E.done=true;clearInterval(window._tk);setFs(false);E=null;window._rumboAttempt=(window._rumboAttempt||0)+1;$("arcBanner").innerHTML="";$("quitBtn").textContent="Salir";delete $("quitBtn").dataset.c;location.hash="examen";route()}else{$("quitBtn").dataset.c=1;$("quitBtn").textContent="¿Salir? Se pierde el intento";setTimeout(()=>{$("quitBtn").textContent="Salir";delete $("quitBtn").dataset.c},4000)}};
 
 /* pantalla completa */
 function setFs(on){try{const d=document;if(on&&!d.fullscreenElement)d.documentElement.requestFullscreen?.().catch(()=>{});if(!on&&d.fullscreenElement)d.exitFullscreen?.().catch(()=>{})}catch(e){}}
@@ -670,7 +695,9 @@ document.addEventListener("scroll",hideTip,{passive:true});
 
 /* teclado */
 document.addEventListener("keydown",e=>{
-  if(/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;
+  if(e.altKey||e.metaKey||e.ctrlKey)return;
+  if(document.getElementById("gate"))return;
+  if(/TEXTAREA|INPUT|SELECT/.test(document.activeElement?.tagName||"")||document.activeElement?.isContentEditable)return;
   const k=e.key.toLowerCase();
   if(view==="exam"&&E&&!E.done&&E.stage==="q"){
     const j="abcde".indexOf(k); if(j>=0&&k.length===1&&j<E.items[E.i].ord.length){eChoose(j);return}
@@ -688,15 +715,27 @@ route();
   const p=Player.get(); const chip=document.getElementById("pchip"); if(chip&&p) chip.textContent=p.name;
   window.onRumboFinish=async s=>{
     const box=document.getElementById("arcBanner");
+    const stale=()=>s.attemptId!=null&&s.attemptId!==window._rumboAttempt;
+    if(stale()) return;
     if(!Player.get()){box.innerHTML='<div class="in"><span>Este intento no entra al ranking: aún no tienes apodo.</span><a href="/">Elegir apodo en la portada →</a></div>';return}
     box.innerHTML='<div class="in"><span>Guardando tu puntaje…</span></div>';
     try{
-      const r=await Player.submit(s), d=await Player.board(s.cert,s.mode), me=Player.get().name;
-      const pos=d.board.findIndex(x=>x.name===me)+1, best=d.board[pos-1];
+      const r=await Player.submit({cert:s.cert,mode:s.mode,ok:s.ok,n:s.n,secs:s.secs});
+      if(stale()) return;
+      const d=await Player.board(s.cert,s.mode);
+      if(stale()) return;
+      const me=Player.get();
+      const meKey=me?Player.key(me.name):(r.key||"");
+      const idx=d.board.findIndex(x=>(x.key||Player.key(x.name))===meKey);
+      const pos=idx+1, best=idx>=0?d.board[idx]:null;
       const rec=best&&best.best.points===r.points;
-      box.innerHTML=`<div class="in"><span>${rec?"🏆 ¡Nuevo récord personal!":"Partida guardada"}</span><b>${r.points.toLocaleString("es-PE")} pts</b><span>Puesto #${pos} de ${d.players} · ${s.cert==="arch"?"Architect":"Associate"} ${s.mode==="full"?"completo":"corto"}</span><a href="/#ranking" onclick="try{localStorage.setItem('rumbo_board','${s.cert}');localStorage.setItem('rumbo_bmode','${s.mode}')}catch(e){}">Ver ranking →</a></div>`;
-    }catch(e){box.innerHTML=`<div class="in"><span>No se guardó el puntaje: ${esc(e.message)}</span></div>`}
-    window.scrollTo({top:0});
+      const rankTxt=pos>0?`Puesto #${pos} de ${d.players} · `:"";
+      box.innerHTML=`<div class="in"><span>${rec?"🏆 ¡Nuevo récord personal!":"Partida guardada"}</span><b>${r.points.toLocaleString("es-PE")} pts</b><span>${rankTxt}${s.cert==="arch"?"Architect":"Associate"} ${s.mode==="full"?"completo":"corto"}</span><a href="/#ranking" onclick="try{localStorage.setItem('rumbo_board','${s.cert}');localStorage.setItem('rumbo_bmode','${s.mode}')}catch(e){}">Ver ranking →</a></div>`;
+    }catch(e){
+      if(stale()) return;
+      box.innerHTML=`<div class="in"><span>No se guardó el puntaje: ${esc(e.message)}</span></div>`;
+    }
+    if(!stale()) window.scrollTo({top:0});
   };
 })();
 </script>
@@ -706,38 +745,54 @@ route();
   const POOL=["PROMPTZILLA","TOKENATOR","HOOK_HERO","MCP_MASTER","BUG_HUNTER","AGENT_ZERO","STOP_REASON","FEW_SHOT","ZERO_SHOT","CACHE_KING","LOOP_LORD","SUBAGENT","JSON_NINJA","PLAN_MODE","CTX_WIZARD","EVAL_ACE","TOOL_TITAN","NEO_PROMPT","BYTE_INCA","CHASQUI_AI","CONDOR_AI","PISCO_PROMPT"];
   const pick=()=>{const a=POOL.slice().sort(()=>Math.random()-.5).slice(0,5);return a.map(n=>Math.random()<.35?(n.slice(0,9)+"_"+Math.floor(10+Math.random()*89)).slice(0,12):n)};
   const LBL={half:"Simulacro corto · 30 preguntas",full:"Examen completo · 60 preguntas"};
-  function close(){document.getElementById("gate")?.remove()}
+  let activeClose=null;
   window.rumboGate=(mode,cert,start)=>{
-    close();
+    if(activeClose) activeClose(false);
+    const prevFocus=document.activeElement;
     const g=document.createElement("div");g.id="gate";document.body.appendChild(g);
+    const onKey=e=>{if(e.key==="Escape") done(true)};
+    const done=(restoreFocus=true)=>{
+      document.removeEventListener("keydown",onKey);
+      g.remove();
+      if(activeClose===done) activeClose=null;
+      if(restoreFocus&&prevFocus&&typeof prevFocus.focus==="function"&&prevFocus.isConnected) prevFocus.focus();
+    };
+    activeClose=done;
+    document.addEventListener("keydown",onKey);
     const head=`<p class="k">${cert==="arch"?"ARCHITECT":"ASSOCIATE"} · ${mode==="full"?"COMPLETO":"CORTO"}</p>`;
     const ready=name=>{
-      g.innerHTML=`<div class="box" role="dialog" aria-modal="true">${head}<h3>Jugador listo</h3><p class="me">${esc(name)}</p><p class="sub">${LBL[mode]}. Tu puntaje entrará a la tabla del simulacro ${mode==="full"?"completo":"corto"}.</p>
-        <div class="row"><button class="go" id="gGo">▶ PRESS START</button><button class="ln" id="gSwitch">No soy ${esc(name)}</button><span style="flex:1"></span><button class="ln" id="gX">Cancelar</button></div></div>`;
-      document.getElementById("gGo").onclick=()=>{close();start()};
-      document.getElementById("gSwitch").onclick=()=>{Player.logout();ask()};
-      document.getElementById("gX").onclick=close;
+      g.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="gTitle">${head}<h3 id="gTitle">Jugador listo</h3><p class="me">${esc(name)}</p><p class="sub">${LBL[mode]}. Tu puntaje entrará a la tabla del simulacro ${mode==="full"?"completo":"corto"}.</p>
+        <div class="row"><button type="button" class="go" id="gGo">▶ PRESS START</button><button type="button" class="ln" id="gSwitch">No soy ${esc(name)}</button><span style="flex:1"></span><button type="button" class="ln" id="gX">Cancelar</button></div></div>`;
+      document.getElementById("gGo").onclick=()=>{done(false);start()};
+      document.getElementById("gSwitch").onclick=()=>{Player.logout();const chip=document.getElementById("pchip");if(chip)chip.textContent="";ask()};
+      document.getElementById("gX").onclick=()=>done(true);
       document.getElementById("gGo").focus();
     };
     const ask=()=>{
-      g.innerHTML=`<div class="box" role="dialog" aria-modal="true">${head}<h3>INSERT NAME <span class="blink">_</span></h3><p class="sub">Elige tu apodo de arcade para entrar al ranking. De 3 a 12 letras o números; cada apodo es único.</p>
+      g.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="gTitle">${head}<h3 id="gTitle">INSERT NAME <span class="blink">_</span></h3><p class="sub">Elige tu apodo de arcade para entrar al ranking. De 3 a 12 letras o números; cada apodo es único.</p>
         <form id="gF"><input id="gN" maxlength="12" placeholder="TU APODO" autocomplete="off" aria-label="Tu apodo"></form>
-        <div class="chips" id="gC">${pick().map(n=>`<button type="button" data-n="${n}">${n}</button>`).join("")}<button type="button" id="gMore" title="Otras sugerencias">↻</button></div>
+        <div class="chips" id="gC">${pick().map(n=>`<button type="button" data-n="${n}">${n}</button>`).join("")}<button type="button" id="gMore" title="Otras sugerencias" aria-label="Otras sugerencias">↻</button></div>
         <div class="msg" id="gM"></div>
-        <div class="row"><button class="go" id="gOk">OK</button><span style="flex:1"></span><button class="ln" id="gSkip">Jugar sin ranking</button></div></div>`;
+        <div class="row"><button type="button" class="go" id="gOk">OK</button><span style="flex:1"></span><button type="button" class="ln" id="gSkip">Jugar sin ranking</button></div></div>`;
       const inp=document.getElementById("gN"), msg=document.getElementById("gM");
       inp.focus();
-      document.getElementById("gC").onclick=e=>{const b=e.target.closest("[data-n]");if(b){inp.value=b.dataset.n;inp.focus()}if(e.target.id==="gMore"){const c=document.getElementById("gC");c.querySelectorAll("[data-n]").forEach((x,i)=>{const n=pick()[i];x.dataset.n=n;x.textContent=n})}};
+      document.getElementById("gC").onclick=e=>{
+        const b=e.target.closest("[data-n]");
+        if(b){inp.value=b.dataset.n;inp.focus();return}
+        if(e.target.id==="gMore"){
+          const next=pick();
+          document.getElementById("gC").querySelectorAll("[data-n]").forEach((x,i)=>{x.dataset.n=next[i];x.textContent=next[i]});
+        }
+      };
       const go=async()=>{msg.className="msg";msg.textContent="Reservando apodo…";document.getElementById("gOk").disabled=true;
         try{const r=await Player.login(inp.value);const chip=document.getElementById("pchip");if(chip)chip.textContent=r.name;ready(r.name)}
         catch(err){msg.className="msg err";msg.textContent=err.message;document.getElementById("gOk").disabled=false;inp.select()}};
       document.getElementById("gF").onsubmit=e=>{e.preventDefault();go()};
       document.getElementById("gOk").onclick=go;
-      document.getElementById("gSkip").onclick=()=>{close();start()};
+      document.getElementById("gSkip").onclick=()=>{done(false);start()};
     };
     const p=Player.get(); p?ready(p.name):ask();
-    g.addEventListener("click",e=>{if(e.target===g)close()});
-    document.addEventListener("keydown",function k(e){if(e.key==="Escape"){close();document.removeEventListener("keydown",k)}});
+    g.addEventListener("click",e=>{if(e.target===g)done(true)});
   };
 })();
 </script>

@@ -3,58 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clases · Rumbo a la certificación</title>
+<title>Clases · CertiClaude</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0f1726;--panel:#18243a;--line:#2b3b58;--ink:#f6f3ec;--soft:#a9b6c9;--accent:#f2a58f;--gold:#ffd166}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
-header{display:flex;align-items:center;gap:12px;padding:14px clamp(14px,3vw,32px);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{font:12px "Press Start 2P";color:var(--accent);text-decoration:none}
-.decks{display:flex;gap:6px;margin-left:12px}.decks button{font:10px "Press Start 2P";padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:clip}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px 12px;padding:12px clamp(14px,3vw,32px);border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;z-index:30;background:var(--bg)}
+.logo{font:clamp(10px,2.2vw,13px) "Press Start 2P",monospace;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block;flex:none}
+.decks{display:flex;gap:6px;margin-left:8px;flex-wrap:wrap}
+.decks button{font:clamp(9px,1.5vw,10px) "Press Start 2P",monospace;padding:0 12px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;transition:border-color .15s}
+.decks button:hover{border-color:var(--accent)}
 .decks button.on{background:var(--accent);color:#1b2a41;border-color:var(--accent)}
-header nav{margin-left:auto;display:flex;gap:8px}.nb{font:600 14px Inter;text-decoration:none;padding:8px 13px;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
-.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - 60px)}
-aside{border-right:1px solid var(--line);padding:18px 12px;overflow:auto;max-height:calc(100vh - 60px);position:sticky;top:0}
-aside button{display:block;width:100%;text-align:left;font:14px/1.35 Inter;color:var(--soft);background:none;border:0;border-radius:10px;padding:10px 12px;cursor:pointer}
-aside button b{display:block;color:var(--ink);font-weight:600}aside button.on{background:var(--panel);box-shadow:inset 3px 0 0 var(--accent)}
+header nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.nb{font:600 14px Inter,system-ui,sans-serif;text-decoration:none;padding:0 13px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:transparent;cursor:pointer}
+.nb:hover{border-color:var(--accent)}
+.idx-btn{display:none;align-items:center;gap:8px;font:600 14px Inter,system-ui,sans-serif;padding:0 14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.idx-btn:hover{border-color:var(--accent)}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - 69px)}
+aside{border-right:1px solid var(--line);padding:16px 12px;overflow-y:auto;max-height:calc(100vh - 69px);position:sticky;top:69px;background:var(--bg)}
+.aside-h{display:none;align-items:center;justify-content:space-between;padding:4px 8px 12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.aside-h b{font:11px "Press Start 2P",monospace;color:var(--gold)}
+.aside-x{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+aside .sec-list button{display:block;width:100%;text-align:left;font:14px/1.35 Inter,system-ui,sans-serif;color:var(--soft);background:none;border:0;border-radius:10px;padding:11px 12px;min-height:44px;cursor:pointer}
+aside .sec-list button:hover{background:rgba(24,36,58,.65)}
+aside .sec-list button b{display:block;color:var(--ink);font-weight:600}
+aside .sec-list button.on{background:var(--panel);box-shadow:inset 3px 0 0 var(--accent)}
+.backdrop{display:none;position:fixed;inset:0;background:rgba(6,10,20,.65);z-index:45}
+.backdrop.open{display:block}
 main{padding:clamp(14px,3vw,32px);min-width:0}
-.meta{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}.meta h1{font-size:clamp(18px,2.2vw,24px);margin:0}.meta span{color:var(--soft);font-size:14px;white-space:nowrap;margin-left:auto}
-.stage{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 18px 40px rgba(0,0,0,.4)}.stage img{width:100%;height:100%;object-fit:contain;display:block}
-.ctrl{display:flex;gap:10px;margin:14px 0;align-items:center}
-.btn{font:600 15px Inter;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.btn.pri{background:#b8452e;border-color:#b8452e}
+.bar-mob{display:none;align-items:center;gap:10px;margin-bottom:12px}
+.bar-mob .sec-cur{font-size:13px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.meta h1{font-size:clamp(17px,2.4vw,24px);margin:0;line-height:1.3}
+.meta span{color:var(--soft);font-size:14px;white-space:nowrap;margin-left:auto}
+.stage{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.stage img{width:100%;height:100%;object-fit:contain;display:block}
+.ctrl{display:flex;gap:10px;margin:14px 0;align-items:center;flex-wrap:wrap}
+.btn{font:600 15px Inter,system-ui,sans-serif;padding:0 16px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.btn.pri{background:#b8452e;border-color:#b8452e;color:#fff}
 .btn:disabled{opacity:.4;cursor:default}
-.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.strip button{flex:0 0 auto;width:120px;border:2px solid transparent;border-radius:8px;padding:0;background:none;cursor:pointer;opacity:.7}
-.strip button.on{border-color:var(--gold);opacity:1}.strip img{width:100%;display:block;border-radius:6px}
+.khint{color:var(--soft);font-size:13px;margin-left:auto}
+.strip{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:2px 2px 10px}
+.strip button{flex:0 0 auto;width:120px;scroll-snap-align:center;border:2px solid transparent;border-radius:8px;padding:0;background:none;cursor:pointer;opacity:.72}
+.strip button.on{border-color:var(--gold);opacity:1}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px}
 .play{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.play p{margin:0;color:var(--soft)}.play a{margin-left:auto;font:11px "Press Start 2P";background:#b8452e;color:#fff;text-decoration:none;padding:12px 14px;border-radius:10px}
-@media (max-width:860px){.wrap{grid-template-columns:1fr}aside{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;gap:6px}aside button{flex:0 0 220px}}
+.play p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.5}
+.play a{margin-left:auto;font:11px "Press Start 2P",monospace;background:#b8452e;color:#fff;text-decoration:none;padding:0 16px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;white-space:nowrap}
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .idx-btn{display:inline-flex}
+  .bar-mob{display:flex}
+  aside{position:fixed;left:0;top:0;bottom:0;width:min(320px,86vw);max-height:100dvh;z-index:50;border-right:1px solid var(--line);box-shadow:16px 0 40px rgba(0,0,0,.5);transform:translateX(-105%);transition:transform .22s ease}
+  aside.open{transform:none}
+  .aside-h{display:flex}
+}
+@media (max-width:640px){
+  header{position:static}
+  .decks{margin-left:0;width:100%;order:3}
+  .decks button{flex:1 1 auto}
+  .ctrl .btn{flex:1 1 130px}
+  .khint{display:none}
+  .strip button{width:96px}
+  .play a{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){aside{transition:none}}
 </style>
 </head>
 <body>
-<header><a class="logo" href="/">RUMBO ▸ CERT</a><div class="decks"><button data-d="assoc">ASSOCIATE</button><button data-d="arch">ARCHITECT</button></div><nav><a class="nb" href="/practica.html#examen">Práctica</a><a class="nb" href="/#ranking">Ranking</a></nav></header>
-<div class="wrap"><aside id="secs"></aside>
-<main>
- <div class="meta"><h1 id="title"></h1><span id="count"></span></div>
- <div class="stage"><img id="img" alt=""></div>
- <div class="ctrl"><button class="btn" id="prev">← Anterior</button><button class="btn pri" id="next">Siguiente →</button><span style="flex:1"></span><span style="color:var(--soft);font-size:13px">Usa ← → del teclado</span></div>
- <div class="strip" id="strip"></div>
- <div class="play"><p id="playTxt"></p><a id="playLink" href="#">▶ PRACTICAR</a></div>
-</main></div>
+<header>
+  <a class="logo" href="/"><i aria-hidden="true"></i>CERTICLAUDE</a>
+  <div class="decks" role="tablist" aria-label="Certificación">
+    <button type="button" data-d="assoc">ASSOCIATE</button>
+    <button type="button" data-d="arch">ARCHITECT</button>
+  </div>
+  <nav aria-label="Navegación principal">
+    <a class="nb" href="/practica.html#examen">Práctica</a>
+    <a class="nb" href="/#ranking">Ranking</a>
+  </nav>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="wrap">
+  <aside id="drawer" aria-label="Índice de temas">
+    <div class="aside-h"><b>ÍNDICE</b><button type="button" class="aside-x" id="closeIdx" aria-label="Cerrar índice">×</button></div>
+    <div class="sec-list" id="secs"></div>
+  </aside>
+  <main>
+    <div class="bar-mob">
+      <button type="button" class="idx-btn" id="openIdx" aria-expanded="false" aria-controls="drawer">☰ Índice</button>
+      <span class="sec-cur" id="secCur"></span>
+    </div>
+    <div class="meta"><h1 id="title"></h1><span id="count"></span></div>
+    <div class="stage"><img id="img" alt=""></div>
+    <div class="ctrl">
+      <button type="button" class="btn" id="prev">← Anterior</button>
+      <button type="button" class="btn pri" id="next">Siguiente →</button>
+      <span class="khint">Usa ← → del teclado</span>
+    </div>
+    <div class="strip" id="strip" aria-label="Miniaturas de la sección"></div>
+    <div class="play"><p id="playTxt"></p><a id="playLink" href="#">▶ PRACTICAR</a></div>
+  </main>
+</div>
 <script src="/decks.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let D="assoc", i=1;
 const src=(d,n)=>`/slides/${d}/${String(n).padStart(2,"0")}.jpg`;
-function parse(){const m=location.hash.match(/^#(assoc|arch)(?:-(\d+))?/);if(m){D=m[1];i=Math.min(Math.max(+(m[2]||1),1),DECKS[D].titles.length)}}
+function setDrawer(open){
+  $("drawer").classList.toggle("open",open);
+  $("backdrop").classList.toggle("open",open);
+  $("openIdx").setAttribute("aria-expanded",String(open));
+}
+function parse(){
+  const m=location.hash.match(/^#(assoc|arch)(?:-(\d+))?/);
+  if(m){D=m[1];i=Math.min(Math.max(+(m[2]||1),1),DECKS[D].titles.length)}
+}
 function draw(){
-  const k=DECKS[D], n=k.titles.length, sec=k.secs.find(s=>i>=s.from&&i<=s.to);
+  const k=DECKS[D], n=k.titles.length, sec=k.secs.find(s=>i>=s.from&&i<=s.to)||k.secs[0];
   document.querySelectorAll(".decks button").forEach(b=>b.classList.toggle("on",b.dataset.d===D));
-  $("secs").innerHTML=k.secs.map((s,j)=>`<button data-j="${j}" class="${s===sec?"on":""}"><b>${s.t}</b>Láminas ${s.from}–${s.to}</button>`).join("");
+  $("secs").innerHTML=k.secs.map((s,j)=>`<button type="button" data-j="${j}" class="${s===sec?"on":""}"><b>${s.t}</b>Láminas ${s.from}–${s.to}</button>`).join("");
+  $("secCur").textContent=`${sec.t} (${sec.from}–${sec.to})`;
   $("img").src=src(D,i); $("img").alt=k.titles[i-1]||"";
   $("title").textContent=k.titles[i-1]||k.name; $("count").textContent=`${i} / ${n}`;
   $("prev").disabled=i===1; $("next").disabled=i===n;
-  $("strip").innerHTML=[...Array(sec.to-sec.from+1)].map((_,j)=>{const x=sec.from+j;return `<button data-n="${x}" class="${x===i?"on":""}" title="${k.titles[x-1]||""}"><img loading="lazy" src="${src(D,x)}" alt=""></button>`}).join("");
+  $("strip").innerHTML=[...Array(sec.to-sec.from+1)].map((_,j)=>{const x=sec.from+j;return `<button type="button" data-n="${x}" class="${x===i?"on":""}" title="${k.titles[x-1]||""}"><img loading="lazy" src="${src(D,x)}" alt=""></button>`}).join("");
   $("strip").querySelector(".on")?.scrollIntoView({block:"nearest",inline:"center"});
   $("playTxt").textContent=`¿Listo para medirte? Simulacro ${k.name} con cronómetro y ranking.`;
   $("playLink").href=`/practica.html?cert=${D}#examen`;
@@ -62,11 +138,22 @@ function draw(){
   history.replaceState(null,"",`#${D}-${i}`);
 }
 function go(n){i=n;draw();window.scrollTo({top:0})}
-$("prev").onclick=()=>i>1&&go(i-1); $("next").onclick=()=>i<DECKS[D].titles.length&&go(i+1);
-$("secs").onclick=e=>{const b=e.target.closest("[data-j]");if(b)go(DECKS[D].secs[+b.dataset.j].from)};
+$("prev").onclick=()=>i>1&&go(i-1);
+$("next").onclick=()=>i<DECKS[D].titles.length&&go(i+1);
+$("secs").onclick=e=>{const b=e.target.closest("[data-j]");if(b){setDrawer(false);go(DECKS[D].secs[+b.dataset.j].from)}};
 $("strip").onclick=e=>{const b=e.target.closest("[data-n]");if(b){i=+b.dataset.n;draw()}};
-document.querySelectorAll(".decks button").forEach(b=>b.onclick=()=>{D=b.dataset.d;go(1)});
-document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+$("openIdx").onclick=()=>setDrawer(!$("drawer").classList.contains("open"));
+$("closeIdx").onclick=()=>setDrawer(false);
+$("backdrop").onclick=()=>setDrawer(false);
+document.querySelectorAll(".decks button").forEach(b=>b.onclick=()=>{D=b.dataset.d;setDrawer(false);go(1)});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&$("drawer").classList.contains("open")){setDrawer(false);$("openIdx").focus();return}
+  if(e.altKey||e.metaKey||e.ctrlKey)return;
+  const tag=document.activeElement?.tagName;
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||document.activeElement?.isContentEditable)return;
+  if(e.key==="ArrowRight")$("next").click();
+  if(e.key==="ArrowLeft")$("prev").click();
+});
 parse();draw();
 </script>
 </body>

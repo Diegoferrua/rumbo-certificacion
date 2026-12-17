@@ -11,7 +11,14 @@ export function points(ok, n, secs, min) {
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return send(res, 405, { error: "Método no permitido" });
-  const b = await body(req);
+  let b;
+  try {
+    b = await body(req);
+  } catch (e) {
+    if (e?.status === 413) return send(res, 413, { error: "Solicitud demasiado grande." });
+    console.error("[api/score] body error:", e);
+    return send(res, 400, { error: "Solicitud inválida." });
+  }
   const name = cleanName(b.name), token = String(b.token || "");
   const cert = String(b.cert), mode = String(b.mode), ok = Math.floor(+b.ok), secs = Math.floor(+b.secs);
   if (!name || !CERTS[cert] || !MODES[mode]) return send(res, 400, { error: "Datos inválidos." });
@@ -21,8 +28,14 @@ export default async function handler(req, res) {
   try {
     const p = await playerOf(name, token);
     if (!p.exists || !p.ok) return send(res, 403, { error: "Inicia sesión con tu nombre en este dispositivo." });
-    const pts = points(ok, n, secs, min), ts = Date.now();
-    await save(`scores/${cert}/${key(name)}/${String(pts).padStart(6, "0")}-${ts}-${ok}-${n}-${mode}-${secs}.json`, { name });
-    return send(res, 200, { points: pts });
-  } catch (e) { return send(res, 500, { error: "No se pudo guardar el puntaje." }); }
+    const pts = points(ok, n, secs, min), ts = Date.now(), k = key(name);
+    await save(
+      `scores/${cert}/${mode}/${k}/${String(pts).padStart(6, "0")}-${ts}-${ok}-${n}-${mode}-${secs}-${encodeURIComponent(name)}.json`,
+      { name, key: k }
+    );
+    return send(res, 200, { points: pts, key: k, name });
+  } catch (e) {
+    console.error("[api/score] error:", e);
+    return send(res, 500, { error: "No se pudo guardar el puntaje." });
+  }
 }
