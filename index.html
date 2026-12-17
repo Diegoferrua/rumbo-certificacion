@@ -39,6 +39,7 @@ input:focus{border-color:var(--gold)}
 .board{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
 .bh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.bh h2{font-size:14px;margin:0;color:var(--gold);line-height:1.6}
 .tabs{margin-left:auto;display:flex;gap:6px}.tabs button{font:10px "Press Start 2P";padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
+.modes{margin:-6px 0 16px 0;margin-left:0;justify-content:flex-start}.modes button.on{background:var(--gold);border-color:var(--gold);color:#1b2a41}
 .tabs button.on{background:var(--accent);color:#1b2a41;border-color:var(--accent)}
 table{width:100%;border-collapse:collapse}th{font:9px "Press Start 2P";color:var(--soft);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
 td{padding:12px 10px;border-bottom:1px dashed var(--line);font-size:15px}
@@ -71,16 +72,17 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding:30px 16px 40px
  <section class="board" id="ranking">
   <div class="bh"><h2 class="px">HIGH SCORES</h2><span class="sub" id="bsub"></span>
    <div class="tabs"><button data-c="assoc">ASSOCIATE</button><button data-c="arch">ARCHITECT</button></div></div>
+  <div class="tabs modes"><button data-m="half">CORTO · 30</button><button data-m="full">COMPLETO · 60</button></div>
   <div id="btable"></div>
   <div class="recent" id="recent"></div>
-  <p class="rules"><b>Cómo se puntúa:</b> 100 puntos por respuesta correcta. Si aciertas al menos el 60 %, sumas 1 punto por cada 6 segundos que te sobren. El ranking guarda tu mejor intento; puedes jugar todas las veces que quieras.</p>
+  <p class="rules"><b>Cómo se puntúa:</b> 100 puntos por respuesta correcta. Si aciertas al menos el 60 %, sumas 1 punto por cada 6 segundos que te sobren. Hay una tabla para el simulacro corto (30 preguntas) y otra para el completo (60). Cada tabla guarda tu mejor intento; puedes jugar todas las veces que quieras.</p>
  </section>
 </main>
 <footer>Material de estudio no oficial, preparado para practicar. Las preguntas son originales y no forman parte del examen real.</footer>
 <script src="/player.js"></script>
 <script>
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let cert=localStorage.getItem("rumbo_board")||"assoc";
+let cert=localStorage.getItem("rumbo_board")||"assoc", mode=localStorage.getItem("rumbo_bmode")||"half";
 function drawCab(){
   const p=Player.get();
   $("cab").innerHTML=p?`<h2 class="px">JUGADOR LISTO</h2><div class="me"><b>${esc(p.name)}</b><button class="link" id="out">Cambiar de jugador</button></div>
@@ -95,18 +97,19 @@ function drawCab(){
     try{await Player.login($("nm").value);drawCab();drawBoard()}catch(err){m.className="msg err";m.textContent=err.message}};
 }
 async function drawBoard(){
-  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.c===cert));
+  document.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c===cert));document.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===mode));
   $("btable").innerHTML=`<p class="empty px" style="font-size:11px">LOADING…</p>`;
   try{
-    const d=await Player.board(cert), me=Player.get()?.name;
+    const d=await Player.board(cert,mode), me=Player.get()?.name;
     $("bsub").textContent=`${d.players} jugadores · ${d.total} partidas`;
     $("btable").innerHTML=d.board.length?`<table><thead><tr><th>#</th><th>JUGADOR</th><th>MEJOR</th><th>INTENTOS</th><th class="p">PUNTOS</th></tr></thead><tbody>${
       d.board.slice(0,20).map((p,i)=>`<tr class="${i<3?"top"+(i+1):""} ${p.name===me?"mine":""}"><td class="r">${String(i+1).padStart(2,"0")}</td><td class="n">${esc(p.name)}</td><td>${Math.round(100*p.best.ok/p.best.n)} % <span class="sub">(${p.best.ok}/${p.best.n})</span></td><td>${p.attempts}</td><td class="p">${p.best.points.toLocaleString("es-PE")}</td></tr>`).join("")}</tbody></table>`
-      :`<p class="empty">Todavía no hay puntajes de ${cert==="arch"?"Architect":"Associate"}. ¡Sé el primero en la tabla!</p>`;
-    $("recent").innerHTML=d.recent.map(g=>`<span>${esc(g.name)} · ${g.points.toLocaleString("es-PE")} pts · ${g.mode==="full"?"completo":"corto"}</span>`).join("");
+      :`<p class="empty">Todavía no hay puntajes de ${cert==="arch"?"Architect":"Associate"} en el simulacro ${mode==="full"?"completo":"corto"}. ¡Sé el primero en la tabla!</p>`;
+    $("recent").innerHTML=d.recent.map(g=>`<span>${esc(g.name)} · ${g.points.toLocaleString("es-PE")} pts</span>`).join("");
   }catch(e){$("btable").innerHTML=`<p class="empty">No se pudo cargar el ranking.</p>`;$("recent").innerHTML=""}
 }
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{cert=b.dataset.c;localStorage.setItem("rumbo_board",cert);drawBoard()});
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{cert=b.dataset.c;localStorage.setItem("rumbo_board",cert);drawBoard()});
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;localStorage.setItem("rumbo_bmode",mode);drawBoard()});
 drawCab();drawBoard();
 </script>
 </body>

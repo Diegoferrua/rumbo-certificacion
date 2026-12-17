@@ -45,6 +45,22 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 .tbtn{background:var(--salmon);color:var(--navy);border:0;border-radius:9px;padding:8px 12px;font-weight:600;min-height:40px}
 .arc{text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-right:6px}.arc span{color:#ffd166;font-weight:700}
 #arcBanner{max-width:860px;margin:18px auto 0;padding:0 20px}#arcBanner .in{background:#0f1726;color:#f6f3ec;border:2px solid #f2a58f;border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}#arcBanner b{font-size:22px;color:#ffd166}#arcBanner a{color:#f2a58f;font-weight:600;margin-left:auto}
+#gate{position:fixed;inset:0;z-index:200;background:rgba(8,12,22,.78);display:flex;align-items:center;justify-content:center;padding:18px}
+#gate .box{width:min(520px,100%);background:#0f1726;color:#f6f3ec;border:2px solid #f2a58f;border-radius:18px;padding:26px;box-shadow:0 0 0 5px rgba(242,165,143,.12),0 24px 60px rgba(0,0,0,.5);font-family:Inter,system-ui,sans-serif}
+#gate .k{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#ffd166;margin:0 0 6px}
+#gate h3{margin:0 0 4px;font-size:24px}#gate .sub{margin:0 0 18px;color:#a9b6c9;font-size:14px;line-height:1.5}
+#gate input{width:100%;font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;background:#0b1220;color:#ffd166;border:2px solid #2b3b58;border-radius:12px;padding:14px;outline:none}
+#gate input:focus{border-color:#ffd166}
+#gate .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+#gate .chips button{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.06em;background:#18243a;color:#f6f3ec;border:1px solid #2b3b58;border-radius:99px;padding:8px 12px;cursor:pointer}
+#gate .chips button:hover{border-color:#f2a58f;color:#f2a58f}
+#gate .row{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+#gate .go{font:800 15px ui-monospace,Menlo,monospace;letter-spacing:.1em;background:#b8452e;color:#fff;border:0;border-radius:12px;padding:14px 20px;cursor:pointer}
+#gate .go:disabled{opacity:.5}
+#gate .ln{background:none;border:0;color:#a9b6c9;text-decoration:underline;cursor:pointer;font:14px Inter,sans-serif;padding:0}
+#gate .msg{min-height:20px;margin-top:10px;font-size:14px;color:#a9b6c9}#gate .msg.err{color:#ff8a80}
+#gate .me{font:800 30px ui-monospace,Menlo,monospace;color:#ffd166;letter-spacing:.06em;margin:6px 0 2px}
+#gate .blink{animation:gb 1s steps(2) infinite}@keyframes gb{50%{opacity:0}}
 .tghost{background:none;border:1px solid #3b4f70;color:#e9edf3;border-radius:9px;padding:8px 12px;min-height:40px}
 @media (max-width:760px){.logo span{display:none}.tnav button{padding:6px 8px;font-size:14px}}
 </style>
@@ -576,7 +592,7 @@ function drawExamHome(){
   $("examBox").querySelectorAll("[data-cert]").forEach(b=>b.onclick=()=>{CERT=b.dataset.cert;store.set("rumbo_cert",CERT);window.confirmReset=0;drawExamHome()});
   $("resetQ").onclick=()=>{if(window.confirmReset){XQ().forEach(q=>delete seenQ[q.id]);store.set("rumbo_seenQ",seenQ);window.confirmReset=0;drawExamHome()}else{window.confirmReset=1;$("resetQ").textContent="Pulsa otra vez para confirmar"}};
 }
-$("examBox").addEventListener("click",e=>{const m=e.target.closest("[data-mode]");if(m)startExam(m.dataset.mode)});
+$("examBox").addEventListener("click",e=>{const m=e.target.closest("[data-mode]");if(m){const md=m.dataset.mode;window.rumboGate?window.rumboGate(md,CERT,()=>startExam(md)):startExam(md)}});
 function startExam(mode){
   const fs=$("optFs")?.checked, gl=$("optGl")?.checked!==false, md=MODES[mode];
   const items=pick(md.n).map(q=>({q,ord:shuf(q.o.map((_,i)=>i)),sel:[],flag:false}));
@@ -675,12 +691,53 @@ route();
     if(!Player.get()){box.innerHTML='<div class="in"><span>Este intento no entra al ranking: aún no tienes apodo.</span><a href="/">Elegir apodo en la portada →</a></div>';return}
     box.innerHTML='<div class="in"><span>Guardando tu puntaje…</span></div>';
     try{
-      const r=await Player.submit(s), d=await Player.board(s.cert), me=Player.get().name;
+      const r=await Player.submit(s), d=await Player.board(s.cert,s.mode), me=Player.get().name;
       const pos=d.board.findIndex(x=>x.name===me)+1, best=d.board[pos-1];
       const rec=best&&best.best.points===r.points;
-      box.innerHTML=`<div class="in"><span>${rec?"🏆 ¡Nuevo récord personal!":"Partida guardada"}</span><b>${r.points.toLocaleString("es-PE")} pts</b><span>Puesto #${pos} de ${d.players} en ${s.cert==="arch"?"Architect":"Associate"}</span><a href="/#ranking">Ver ranking →</a></div>`;
+      box.innerHTML=`<div class="in"><span>${rec?"🏆 ¡Nuevo récord personal!":"Partida guardada"}</span><b>${r.points.toLocaleString("es-PE")} pts</b><span>Puesto #${pos} de ${d.players} · ${s.cert==="arch"?"Architect":"Associate"} ${s.mode==="full"?"completo":"corto"}</span><a href="/#ranking" onclick="try{localStorage.setItem('rumbo_board','${s.cert}');localStorage.setItem('rumbo_bmode','${s.mode}')}catch(e){}">Ver ranking →</a></div>`;
     }catch(e){box.innerHTML=`<div class="in"><span>No se guardó el puntaje: ${esc(e.message)}</span></div>`}
     window.scrollTo({top:0});
+  };
+})();
+</script>
+<script>
+(function(){
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const POOL=["PROMPTZILLA","TOKENATOR","HOOK_HERO","MCP_MASTER","BUG_HUNTER","AGENT_ZERO","STOP_REASON","FEW_SHOT","ZERO_SHOT","CACHE_KING","LOOP_LORD","SUBAGENT","JSON_NINJA","PLAN_MODE","CTX_WIZARD","EVAL_ACE","TOOL_TITAN","NEO_PROMPT","BYTE_INCA","CHASQUI_AI","CONDOR_AI","PISCO_PROMPT"];
+  const pick=()=>{const a=POOL.slice().sort(()=>Math.random()-.5).slice(0,5);return a.map(n=>Math.random()<.35?(n.slice(0,9)+"_"+Math.floor(10+Math.random()*89)).slice(0,12):n)};
+  const LBL={half:"Simulacro corto · 30 preguntas",full:"Examen completo · 60 preguntas"};
+  function close(){document.getElementById("gate")?.remove()}
+  window.rumboGate=(mode,cert,start)=>{
+    close();
+    const g=document.createElement("div");g.id="gate";document.body.appendChild(g);
+    const head=`<p class="k">${cert==="arch"?"ARCHITECT":"ASSOCIATE"} · ${mode==="full"?"COMPLETO":"CORTO"}</p>`;
+    const ready=name=>{
+      g.innerHTML=`<div class="box" role="dialog" aria-modal="true">${head}<h3>Jugador listo</h3><p class="me">${esc(name)}</p><p class="sub">${LBL[mode]}. Tu puntaje entrará a la tabla del simulacro ${mode==="full"?"completo":"corto"}.</p>
+        <div class="row"><button class="go" id="gGo">▶ PRESS START</button><button class="ln" id="gSwitch">No soy ${esc(name)}</button><span style="flex:1"></span><button class="ln" id="gX">Cancelar</button></div></div>`;
+      document.getElementById("gGo").onclick=()=>{close();start()};
+      document.getElementById("gSwitch").onclick=()=>{Player.logout();ask()};
+      document.getElementById("gX").onclick=close;
+      document.getElementById("gGo").focus();
+    };
+    const ask=()=>{
+      g.innerHTML=`<div class="box" role="dialog" aria-modal="true">${head}<h3>INSERT NAME <span class="blink">_</span></h3><p class="sub">Elige tu apodo de arcade para entrar al ranking. De 3 a 12 letras o números; cada apodo es único.</p>
+        <form id="gF"><input id="gN" maxlength="12" placeholder="TU APODO" autocomplete="off" aria-label="Tu apodo"></form>
+        <div class="chips" id="gC">${pick().map(n=>`<button type="button" data-n="${n}">${n}</button>`).join("")}<button type="button" id="gMore" title="Otras sugerencias">↻</button></div>
+        <div class="msg" id="gM"></div>
+        <div class="row"><button class="go" id="gOk">OK</button><span style="flex:1"></span><button class="ln" id="gSkip">Jugar sin ranking</button></div></div>`;
+      const inp=document.getElementById("gN"), msg=document.getElementById("gM");
+      inp.focus();
+      document.getElementById("gC").onclick=e=>{const b=e.target.closest("[data-n]");if(b){inp.value=b.dataset.n;inp.focus()}if(e.target.id==="gMore"){const c=document.getElementById("gC");c.querySelectorAll("[data-n]").forEach((x,i)=>{const n=pick()[i];x.dataset.n=n;x.textContent=n})}};
+      const go=async()=>{msg.className="msg";msg.textContent="Reservando apodo…";document.getElementById("gOk").disabled=true;
+        try{const r=await Player.login(inp.value);const chip=document.getElementById("pchip");if(chip)chip.textContent=r.name;ready(r.name)}
+        catch(err){msg.className="msg err";msg.textContent=err.message;document.getElementById("gOk").disabled=false;inp.select()}};
+      document.getElementById("gF").onsubmit=e=>{e.preventDefault();go()};
+      document.getElementById("gOk").onclick=go;
+      document.getElementById("gSkip").onclick=()=>{close();start()};
+    };
+    const p=Player.get(); p?ready(p.name):ask();
+    g.addEventListener("click",e=>{if(e.target===g)close()});
+    document.addEventListener("keydown",function k(e){if(e.key==="Escape"){close();document.removeEventListener("keydown",k)}});
   };
 })();
 </script>

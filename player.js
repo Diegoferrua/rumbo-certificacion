@@ -22,6 +22,6 @@ window.Player = (() => {
     if (!r.ok) throw new Error(j.error || "Error");
     return j;
   }
-  async function board(cert) { const r = await fetch("/api/leaderboard?cert=" + cert, { cache: "no-store" }); if (!r.ok) throw new Error("ranking"); return r.json(); }
+  async function board(cert, mode) { const r = await fetch("/api/leaderboard?cert=" + cert + "&mode=" + (mode || "half"), { cache: "no-store" }); if (!r.ok) throw new Error("ranking"); return r.json(); }
   return { get, login, logout, submit, board };
 })();
