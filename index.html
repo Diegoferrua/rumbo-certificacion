@@ -60,6 +60,10 @@ td.p{font:clamp(11px,1.6vw,13px) "Press Start 2P",monospace;color:var(--gold);te
 th.p{text-align:right}
 tr.top1 td.r{color:var(--gold)}tr.top2 td.r{color:#d9e2ec}tr.top3 td.r{color:#e7a76b}
 tr.mine td{background:rgba(255,209,102,.08)}
+tr.cpu td{opacity:.72}
+tr.cpu td.n{color:var(--soft)}
+tr.cpu td.p{color:var(--accent)}
+.cpu-tag{display:inline-block;margin-left:8px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#0b1220;color:var(--teal);font-size:8px;vertical-align:middle;letter-spacing:.04em}
 .m-meta{display:none;font-size:12px;color:var(--soft);margin-top:3px}
 .empty{color:var(--soft);padding:22px 4px;font-size:15px}
 .sub{color:var(--soft);font-size:13px}
@@ -151,7 +155,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding:30px 16px 40px
     </div>
     <div class="twrap" id="btable"></div>
     <div class="recent" id="recent"></div>
-    <p class="rules"><b>Cómo se puntúa:</b> 100 puntos por respuesta correcta. Si aciertas al menos el 60 %, sumas 1 punto por cada 6 segundos que te sobren. Para entrar al ranking el intento debe durar al menos 90 s en el simulacro corto (30 preguntas) o 180 s en el completo (60). Cada tabla guarda tu mejor intento; puedes jugar todas las veces que quieras.</p>
+    <p class="rules"><b>Cómo se puntúa:</b> 100 puntos por respuesta correcta. Si aciertas al menos el 60 %, sumas 1 punto por cada 6 segundos que te sobren. Para entrar al ranking el intento debe durar al menos 90 s en el simulacro corto (30 preguntas) o 180 s en el completo (60). Cada tabla guarda tu mejor intento; puedes jugar todas las veces que quieras. Los puntajes marcados como <b>CPU</b> son referencias de práctica y se retiran automáticamente a medida que entran jugadores reales.</p>
   </section>
 
   <section class="crew" aria-labelledby="h-crew">
@@ -213,13 +217,19 @@ async function drawBoard(){
   $("btable").innerHTML=`<p class="empty px" style="font-size:11px">LOADING…</p>`;
   try{
     const d=await Player.board(cert,mode), me=Player.get(), meKey=me?Player.key(me.name):null;
-    $("bsub").textContent=`${d.players} jugadores · ${d.total} partidas`;
+    const pLbl=d.players===1?"jugador":"jugadores", tLbl=d.total===1?"partida":"partidas";
+    $("bsub").textContent=d.players===0&&d.cpuCount>0
+      ? `${d.cpuCount} rivales CPU · ¡supera la tabla!`
+      : d.players>0&&d.cpuCount>0
+        ? `${d.players} ${pLbl} · ${d.total} ${tLbl} (+${d.cpuCount} CPU)`
+        : `${d.players} ${pLbl} · ${d.total} ${tLbl}`;
     $("btable").innerHTML=d.board.length?`<table><thead><tr><th>#</th><th>JUGADOR</th><th>MEJOR</th><th class="t col-time">TIEMPO</th><th class="col-att">INTENTOS</th><th class="p">PUNTOS</th></tr></thead><tbody>${
       d.board.slice(0,20).map((p,i)=>{
-        const isMine=meKey&&((p.key||Player.key(p.name))===meKey);
+        const isMine=!p.cpu&&meKey&&((p.key||Player.key(p.name))===meKey);
         const pct=Math.round(100*p.best.ok/p.best.n);
         const tm=fmtSecs(p.best.secs);
-        return `<tr class="${i<3?"top"+(i+1):""} ${isMine?"mine":""}"><td class="r">${String(i+1).padStart(2,"0")}</td><td class="n">${esc(p.name)}</td><td>${pct} % <span class="sub">(${p.best.ok}/${p.best.n})</span><span class="m-meta">${tm} · ${p.attempts} int.</span></td><td class="t col-time">${tm}</td><td class="col-att">${p.attempts}</td><td class="p">${p.best.points.toLocaleString("es-PE")}</td></tr>`;
+        const cpuTag=p.cpu?`<span class="cpu-tag px">CPU</span>`:"";
+        return `<tr class="${i<3?"top"+(i+1):""} ${isMine?"mine":""} ${p.cpu?"cpu":""}"><td class="r">${String(i+1).padStart(2,"0")}</td><td class="n">${esc(p.name)}${cpuTag}</td><td>${pct} % <span class="sub">(${p.best.ok}/${p.best.n})</span><span class="m-meta">${tm} · ${p.attempts} int.</span></td><td class="t col-time">${tm}</td><td class="col-att">${p.attempts}</td><td class="p">${p.best.points.toLocaleString("es-PE")}</td></tr>`;
       }).join("")}</tbody></table>`
       :`<p class="empty">Todavía no hay puntajes de ${cert==="arch"?"Architect":"Associate"} en el simulacro ${mode==="full"?"completo":"corto"}. ¡Sé el primero en la tabla!</p>`;
     $("recent").innerHTML=d.recent.map(g=>`<span>${esc(g.name)} · ${g.points.toLocaleString("es-PE")} pts</span>`).join("");

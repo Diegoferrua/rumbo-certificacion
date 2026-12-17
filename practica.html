@@ -726,10 +726,10 @@ route();
       if(stale()) return;
       const me=Player.get();
       const meKey=me?Player.key(me.name):(r.key||"");
-      const idx=d.board.findIndex(x=>(x.key||Player.key(x.name))===meKey);
+      const idx=d.board.findIndex(x=>!x.cpu&&(x.key||Player.key(x.name))===meKey);
       const pos=idx+1, best=idx>=0?d.board[idx]:null;
       const rec=best&&best.best.points===r.points;
-      const rankTxt=pos>0?`Puesto #${pos} de ${d.players} · `:"";
+      const rankTxt=pos>0?`Puesto #${pos} de ${d.board.length} · `:"";
       box.innerHTML=`<div class="in"><span>${rec?"🏆 ¡Nuevo récord personal!":"Partida guardada"}</span><b>${r.points.toLocaleString("es-PE")} pts</b><span>${rankTxt}${s.cert==="arch"?"Architect":"Associate"} ${s.mode==="full"?"completo":"corto"}</span><a href="/#ranking" onclick="try{localStorage.setItem('rumbo_board','${s.cert}');localStorage.setItem('rumbo_bmode','${s.mode}')}catch(e){}">Ver ranking →</a></div>`;
     }catch(e){
       if(stale()) return;
