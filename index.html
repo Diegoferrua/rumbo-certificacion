@@ -15,6 +15,7 @@
   --input-ink:#ffd166;--tab-on-bg:#f2a58f;--tab-on-ink:#1b2a41;--mode-on-bg:#ffd166;--mode-on-ink:#1b2a41;
   --mine:rgba(255,209,102,.08);--top2:#d9e2ec;--top3:#e7a76b;
   --cpu-bg:#0b1220;--cpu-ink:#5fc2b6;--cpu-line:#2b3b58;--foto-bg:#22324f;
+  --pass-bg:#173022;--pass-ink:#8fd19e;--pass-line:#2f6b3f;
   --glow1:rgba(242,165,143,.18);--glow2:rgba(95,194,182,.12);
   --cab-ring:rgba(242,165,143,.12);--cab-sh:rgba(0,0,0,.35);--per-sh:rgba(0,0,0,.28);
 }
@@ -25,6 +26,7 @@
   --input-ink:#141413;--tab-on-bg:#141413;--tab-on-ink:#FFFFFF;--mode-on-bg:#C25934;--mode-on-ink:#FFFFFF;
   --mine:rgba(217,119,87,.12);--top2:#141413;--top3:#9A5B13;
   --cpu-bg:#E8F0FC;--cpu-ink:#2B59A2;--cpu-line:#C8DAFA;--foto-bg:#FAF0EB;
+  --pass-bg:#EBF5EF;--pass-ink:#2D6A4F;--pass-line:#B7DFC8;
   --glow1:rgba(217,119,87,.1);--glow2:rgba(43,89,162,.06);
   --cab-ring:rgba(217,119,87,.12);--cab-sh:rgba(20,20,19,.08);--per-sh:rgba(20,20,19,.1);
 }
@@ -58,7 +60,7 @@ input:focus{border-color:var(--gold)}
 .hint{font-size:13px;color:var(--soft);line-height:1.55;margin:10px 0 0}
 .me{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.me b{font:clamp(12px,2vw,14px) "Press Start 2P",monospace;color:var(--gold);overflow-wrap:anywhere}
 .link{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;font:13px Inter,system-ui,sans-serif;min-height:44px;padding:0 4px;display:inline-flex;align-items:center}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:clamp(28px,4vw,42px) 0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:clamp(28px,4vw,42px) 0}
 .card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.5vw,22px);transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-3px);border-color:var(--accent)}
 .card .k{font-size:10px;color:var(--accent);display:block;line-height:1.5}.card h3{font-size:clamp(18px,2vw,20px);margin:12px 0 6px}.card p{margin:0;color:var(--soft);font-size:14px;line-height:1.55}
@@ -84,6 +86,8 @@ tr.cpu td{opacity:.78}
 tr.cpu td.n{color:var(--soft)}
 tr.cpu td.p{color:var(--accent)}
 .cpu-tag{display:inline-block;margin-left:8px;padding:3px 6px;border:1px solid var(--cpu-line);border-radius:6px;background:var(--cpu-bg);color:var(--cpu-ink);font-size:8px;vertical-align:middle;letter-spacing:.04em}
+.pass-tag{display:inline-block;margin-left:6px;padding:3px 6px;border:1px solid var(--pass-line);border-radius:6px;background:var(--pass-bg);color:var(--pass-ink);font-size:8px;vertical-align:middle;letter-spacing:.04em}
+.sc-val{font-weight:700;color:var(--ink)}
 .m-meta{display:none;font-size:12px;color:var(--soft);margin-top:3px}
 .empty{color:var(--soft);padding:22px 4px;font-size:15px}
 .sub{color:var(--soft);font-size:13px}
@@ -107,9 +111,11 @@ tr.cpu td.p{color:var(--accent)}
 .dat span{font-size:10px;color:var(--accent);padding-top:4px;line-height:1.5}
 .per:hover .dat span{color:var(--gold)}
 footer{color:var(--soft);font-size:13px;text-align:center;padding:30px 16px 40px;line-height:1.6}
+@media (max-width:960px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr}
-  .cards{grid-template-columns:1fr}
   .tabs{margin-left:0;width:100%}
   .tabs button{flex:1 1 auto;text-align:center}
 }
@@ -120,6 +126,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding:30px 16px 40px
   header nav .nb{flex:1 1 auto}
 }
 @media (max-width:560px){
+  .cards{grid-template-columns:1fr}
   .col-att,.col-time{display:none}
   .m-meta{display:block}
   th,td{padding:10px 6px}
@@ -150,15 +157,16 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding:30px 16px 40px
     <div>
       <p class="px kicker">RUMBO A LA CERTIFICACIÓN</p>
       <h1 class="px">CERTI<span>CLAUDE</span></h1>
-      <p class="lead">Las clases de Claude Certified <b>Associate</b> y <b>Architect</b>, simulacros de examen en inglés con traducción y un ranking arcade para medirte con tu equipo.</p>
+      <p class="lead">Las clases de Claude Certified <b>Associate</b>, <b>Architect</b> y <b>Developer</b>, simulacros de examen en inglés con traducción, escala 100–1000 y ranking arcade para medirte con tu equipo.</p>
     </div>
     <div class="cab" id="cab"></div>
   </section>
 
   <section class="cards" aria-label="Accesos principales">
     <a class="card" href="/clases.html#assoc"><span class="px k">01 · CLASES</span><h3>Associate</h3><p>93 láminas en español, organizadas por tópico.</p></a>
-    <a class="card" href="/clases.html#arch"><span class="px k">02 · CLASES</span><h3>Architect</h3><p>50 láminas: guía oficial y lo que enseñan los cursos.</p></a>
-    <a class="card" href="/practica.html#examen"><span class="px k">03 · JUGAR</span><h3>Simulacro de examen</h3><p>100 preguntas Associate y 200 Architect, con cronómetro.</p></a>
+    <a class="card" href="/clases.html#arch"><span class="px k">02 · CLASES</span><h3>Architect</h3><p>50 láminas: guía oficial y los 5 dominios.</p></a>
+    <a class="card" href="/clases.html#dev"><span class="px k">03 · CLASES</span><h3>Developer</h3><p>43 láminas: guía v1.1 y los 8 dominios.</p></a>
+    <a class="card" href="/practica.html#examen"><span class="px k">04 · JUGAR</span><h3>Simulacros</h3><p>500 preguntas en 3 certificaciones, escala 100–1000.</p></a>
   </section>
 
   <section class="board" id="ranking" aria-labelledby="h-rank">
@@ -168,15 +176,16 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding:30px 16px 40px
       <div class="tabs" role="tablist" aria-label="Certificación">
         <button type="button" data-c="assoc">ASSOCIATE</button>
         <button type="button" data-c="arch">ARCHITECT</button>
+        <button type="button" data-c="dev">DEVELOPER</button>
       </div>
     </div>
     <div class="tabs modes" role="tablist" aria-label="Modalidad">
-      <button type="button" data-m="half">CORTO · 30</button>
-      <button type="button" data-m="full">COMPLETO · 60</button>
+      <button type="button" data-m="half" id="mHalf">CORTO · 35</button>
+      <button type="button" data-m="full" id="mFull">COMPLETO · 70</button>
     </div>
     <div class="twrap" id="btable"></div>
     <div class="recent" id="recent"></div>
-    <p class="rules"><b>Cómo se puntúa:</b> 100 puntos por respuesta correcta. Si aciertas al menos el 60 %, sumas 1 punto por cada 6 segundos que te sobren. Para entrar al ranking el intento debe durar al menos 90 s en el simulacro corto (30 preguntas) o 180 s en el completo (60). Cada tabla guarda tu mejor intento; puedes jugar todas las veces que quieras. Los puntajes marcados como <b>CPU</b> son referencias de práctica y se retiran automáticamente a medida que entran jugadores reales.</p>
+    <p class="rules"><b>Cómo se puntúa:</b> 100 puntos por respuesta correcta, bono de tiempo (+1 punto por cada 6 s sobrantes al acertar ≥ 60 %) y <b>premiación especial +500 pts</b> al alcanzar <b>720+</b> en la escala de referencia 100–1000. Para entrar al ranking el intento debe durar al menos 3 s por pregunta (105 s corto / 210 s completo en Associate y Developer; 90 s / 180 s en Architect). Cada tabla guarda tu mejor intento. Los puntajes marcados como <b>CPU</b> son rivales de referencia que se retiran automáticamente a medida que entran jugadores reales.</p>
   </section>
 
   <section class="crew" aria-labelledby="h-crew">
@@ -218,7 +227,10 @@ const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>
 const lsGet=(k,d)=>{try{return localStorage.getItem(k)||d}catch{return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const fmtSecs=s=>{const m=Math.floor(s/60),r=s%60;return `${m}:${String(r).padStart(2,"0")}`};
+const CERT_LBL={assoc:"Associate",arch:"Architect",dev:"Developer"};
+const MODE_N={assoc:{half:35,full:70},dev:{half:35,full:70},arch:{half:30,full:60}};
 let cert=lsGet("rumbo_board","assoc"), mode=lsGet("rumbo_bmode","half");
+if(!CERT_LBL[cert]) cert="assoc";
 function drawCab(){
   const p=Player.get();
   $("cab").innerHTML=p?`<h2 class="px">JUGADOR LISTO</h2><div class="me"><b>${esc(p.name)}</b><button type="button" class="link" id="out">Cambiar de jugador</button></div>
@@ -227,7 +239,7 @@ function drawCab(){
   :`<h2 class="px">INSERT NAME <span class="blink">_</span></h2>
    <form id="f"><input id="nm" maxlength="12" placeholder="TU APODO" autocomplete="off" aria-label="Tu apodo"><button class="go">OK</button></form>
    <div class="msg" id="msg"></div>
-   <p class="hint">Solo un apodo, sin contraseña: de 3 a 12 letras o números. Cada apodo es único y queda ligado a este navegador.</p>`;
+   <p class="hint">Solo un apodo, sin contraseña: de 3 a 12 letras, números, #, _ o -. Cada apodo es único y queda ligado a este navegador.</p>`;
   if(p){$("out").onclick=()=>{Player.logout();drawCab();drawBoard()};return}
   $("f").onsubmit=async e=>{e.preventDefault();const m=$("msg");m.className="msg";m.textContent="Guardando…";
     try{await Player.login($("nm").value);drawCab();drawBoard()}catch(err){m.className="msg err";m.textContent=err.message}};
@@ -235,6 +247,9 @@ function drawCab(){
 async function drawBoard(){
   document.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c===cert));
   document.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===mode));
+  const mn=MODE_N[cert]||MODE_N.assoc;
+  $("mHalf").textContent=`CORTO · ${mn.half}`;
+  $("mFull").textContent=`COMPLETO · ${mn.full}`;
   $("btable").innerHTML=`<p class="empty px" style="font-size:11px">LOADING…</p>`;
   try{
     const d=await Player.board(cert,mode), me=Player.get(), meKey=me?Player.key(me.name):null;
@@ -248,12 +263,15 @@ async function drawBoard(){
       d.board.slice(0,20).map((p,i)=>{
         const isMine=!p.cpu&&meKey&&((p.key||Player.key(p.name))===meKey);
         const pct=Math.round(100*p.best.ok/p.best.n);
+        const scaled=p.best.scaled??Math.min(1000,Math.max(100,Math.round(100+900*(p.best.ok/p.best.n))));
+        const passed=p.best.passed??(scaled>=720);
         const tm=fmtSecs(p.best.secs);
         const cpuTag=p.cpu?`<span class="cpu-tag px">CPU</span>`:"";
-        return `<tr class="${i<3?"top"+(i+1):""} ${isMine?"mine":""} ${p.cpu?"cpu":""}"><td class="r">${String(i+1).padStart(2,"0")}</td><td class="n">${esc(p.name)}${cpuTag}</td><td>${pct} % <span class="sub">(${p.best.ok}/${p.best.n})</span><span class="m-meta">${tm} · ${p.attempts} int.</span></td><td class="t col-time">${tm}</td><td class="col-att">${p.attempts}</td><td class="p">${p.best.points.toLocaleString("es-PE")}</td></tr>`;
+        const passTag=passed?`<span class="pass-tag px">720+</span>`:"";
+        return `<tr class="${i<3?"top"+(i+1):""} ${isMine?"mine":""} ${p.cpu?"cpu":""}"><td class="r">${String(i+1).padStart(2,"0")}</td><td class="n">${esc(p.name)}${cpuTag}${passTag}</td><td><span class="sc-val">${scaled}/1000</span> <span class="sub">· ${pct} % (${p.best.ok}/${p.best.n})</span><span class="m-meta">${tm} · ${p.attempts} int.</span></td><td class="t col-time">${tm}</td><td class="col-att">${p.attempts}</td><td class="p">${p.best.points.toLocaleString("es-PE")}</td></tr>`;
       }).join("")}</tbody></table>`
-      :`<p class="empty">Todavía no hay puntajes de ${cert==="arch"?"Architect":"Associate"} en el simulacro ${mode==="full"?"completo":"corto"}. ¡Sé el primero en la tabla!</p>`;
-    $("recent").innerHTML=d.recent.map(g=>`<span>${esc(g.name)} · ${g.points.toLocaleString("es-PE")} pts</span>`).join("");
+      :`<p class="empty">Todavía no hay puntajes de ${CERT_LBL[cert]||"Associate"} en el simulacro ${mode==="full"?"completo":"corto"}. ¡Sé el primero en la tabla!</p>`;
+    $("recent").innerHTML=d.recent.map(g=>`<span>${esc(g.name)} · ${g.points.toLocaleString("es-PE")} pts${g.passed?" · 720+":""}</span>`).join("");
   }catch(e){$("btable").innerHTML=`<p class="empty">No se pudo cargar el ranking.</p>`;$("recent").innerHTML=""}
 }
 document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{cert=b.dataset.c;lsSet("rumbo_board",cert);drawBoard()});

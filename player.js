@@ -1,7 +1,7 @@
 // Shared player session: a name plus a random device token kept in this browser.
 window.Player = (() => {
   const K = "rumbo_player";
-  const key = n => String(n || "").trim().toUpperCase().replace(/\s+/g, "_").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/Ñ/g, "N");
+  const key = n => String(n || "").trim().toUpperCase().replace(/\s+/g, "_").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/Ñ/g, "N").replace(/#/g, "H");
   const get = () => { try { return JSON.parse(localStorage.getItem(K)); } catch { return null; } };
   const token = () => {
     let t = null; try { t = localStorage.getItem("rumbo_token"); } catch {}

@@ -46,13 +46,22 @@ export async function save(pathname, data) {
 
 export const hash = t => crypto.createHash("sha256").update("rumbo:" + t).digest("hex").slice(0, 24);
 
-// Arcade names: 3-12 characters, letters (with Ñ and accents), digits, _ and -
+// Arcade names: 3-12 characters, letters (with Ñ and accents), digits, #, _ and -
 export function cleanName(raw) {
   const n = String(raw || "").trim().toUpperCase().replace(/\s+/g, "_");
-  return /^[A-Z0-9ÑÁÉÍÓÚÜ_-]{3,12}$/.test(n) ? n : null;
+  return /^[A-Z0-9ÑÁÉÍÓÚÜ#_-]{3,12}$/.test(n) ? n : null;
 }
 
-export const key = n => encodeURIComponent(n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/Ñ/g, "N"));
+export const key = n => encodeURIComponent(
+  String(n || "")
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g, "_")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/Ñ/g, "N")
+    .replace(/#/g, "H")
+);
 
 function tooLarge() {
   const err = new Error("Payload too large");

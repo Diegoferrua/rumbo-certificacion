@@ -96,6 +96,7 @@ main{padding:clamp(14px,3vw,32px);min-width:0}
   <div class="decks" role="tablist" aria-label="Certificación">
     <button type="button" data-d="assoc">ASSOCIATE</button>
     <button type="button" data-d="arch">ARCHITECT</button>
+    <button type="button" data-d="dev">DEVELOPER</button>
   </div>
   <nav aria-label="Navegación principal">
     <a class="nb" href="/practica.html#examen">Práctica</a>
@@ -135,8 +136,9 @@ function setDrawer(open){
   $("backdrop").classList.toggle("open",open);
   $("openIdx").setAttribute("aria-expanded",String(open));
 }
+const QCOUNT={assoc:100,arch:200,dev:200};
 function parse(){
-  const m=location.hash.match(/^#(assoc|arch)(?:-(\d+))?/);
+  const m=location.hash.match(/^#(assoc|arch|dev)(?:[-/](\d+))?$/);
   if(m){D=m[1];i=Math.min(Math.max(+(m[2]||1),1),DECKS[D].titles.length)}
 }
 function draw(){
@@ -149,7 +151,7 @@ function draw(){
   $("prev").disabled=i===1; $("next").disabled=i===n;
   $("strip").innerHTML=[...Array(sec.to-sec.from+1)].map((_,j)=>{const x=sec.from+j;return `<button type="button" data-n="${x}" class="${x===i?"on":""}" title="${k.titles[x-1]||""}"><img loading="lazy" src="${src(D,x)}" alt=""></button>`}).join("");
   $("strip").querySelector(".on")?.scrollIntoView({block:"nearest",inline:"center"});
-  $("playTxt").textContent=`¿Listo para medirte? Simulacro ${k.name} con cronómetro y ranking.`;
+  $("playTxt").textContent=`¿Listo para medirte? Simulacro ${k.name} (${QCOUNT[D]} preguntas) con cronómetro, escala 100–1000 y ranking.`;
   $("playLink").href=`/practica.html?cert=${D}#examen`;
   if(i<n){new Image().src=src(D,i+1)}
   history.replaceState(null,"",`#${D}-${i}`);

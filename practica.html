@@ -112,9 +112,9 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
   #arcBanner a{margin-left:0}
 }
 </style>
-<script>try{const c=new URLSearchParams(location.search).get("cert");if(c==="arch"||c==="assoc")localStorage.setItem("rumbo_cert",JSON.stringify(c))}catch(e){}</script>
+<script>try{const c=new URLSearchParams(location.search).get("cert");if(c==="arch"||c==="assoc"||c==="dev")localStorage.setItem("rumbo_cert",JSON.stringify(c))}catch(e){}</script>
 <header class="top">
-  <button class="logo" data-go="inicio" aria-label="Portada de CertiClaude"><svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#D97757"/><path d="M8 22 L14 14 L18 18 L24 9" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2.6" fill="#FFFFFF"/></svg><span><b>CertiClaude</b><small>Rumbo a la certificación · Associate y Architect</small></span></button>
+  <button class="logo" data-go="inicio" aria-label="Portada de CertiClaude"><svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#D97757"/><path d="M8 22 L14 14 L18 18 L24 9" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2.6" fill="#FFFFFF"/></svg><span><b>CertiClaude</b><small>Rumbo a la certificación · Associate, Architect y Developer</small></span></button>
   <div class="sp"></div>
   <a class="tghost arc" href="/" title="Portada arcade y ranking">🕹 Arcade<span id="pchip"></span></a>
   <nav class="tnav" id="tnav"><button data-go="inicio">Inicio</button><button data-go="m1">Formación</button><button data-go="examen">Examen</button></nav>
@@ -163,7 +163,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 <main id="vHome">
   <section class="hero">
     <div>
-      <div class="kick">CertiClaude · Claude Certified Associate y Architect Foundations</div>
+      <div class="kick">CertiClaude · Claude Certified Associate, Architect y Developer Foundations</div>
       <h1>CertiClaude: rumbo a la certificación</h1>
       <p>Aprende tópico por tópico con la guía en láminas, pregúntale al tutor cuando algo no cierre y mide tu avance con preguntas como las del examen real.</p>
       <div class="cta"><button class="btn pri" id="startBtn">Empezar la formación</button><button class="btn ghost" data-go="examen">Ir al examen de práctica</button></div>
@@ -182,7 +182,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
     <div class="how">
       <div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Láminas por tópico</h3><p>Avanza lámina tras lámina con las flechas. Tu progreso se guarda en este navegador.</p></div>
       <div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Tutor al costado</h3><p>Pide que te explique la lámina, un ejemplo, el término en inglés o una pregunta de práctica.</p></div>
-      <div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><h3>Refuerzo y simulacro</h3><p>Cinco preguntas al cerrar cada tópico y, al final, un examen de práctica de 30 o 60 preguntas.</p></div>
+      <div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><h3>Refuerzo y simulacro</h3><p>Cinco preguntas al cerrar cada tópico y simulacros con cronómetro y escala 100–1000 para las tres certificaciones.</p></div>
     </div>
   </section>
   <section class="band" style="padding-top:0">
@@ -299,7 +299,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 <!-- ======================= EXAMEN DE PRÁCTICA ======================= -->
 <style>
 .exam{max-width:900px;margin:0 auto;padding:clamp(18px,3.5vw,30px) max(3vw,14px) 130px}
-.certs{display:flex;gap:10px;margin:0 0 20px;flex-wrap:wrap}.certs button{font:inherit;text-align:left;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:2px;flex:1 1 220px;min-width:0;min-height:52px;color:var(--ink)}.certs button span{font-size:13px;color:var(--soft)}.certs button.on{background:var(--inv-bg);border-color:var(--inv-bg);color:var(--inv-ink)}.certs button.on span{color:var(--inv-soft)}.scen{display:inline-block;font-size:13px;color:var(--teal);background:var(--scen-bg);border-radius:99px;padding:4px 12px;margin:2px 0 10px;max-width:100%}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}.certs button{font:inherit;text-align:left;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:2px;min-width:0;min-height:56px;color:var(--ink)}.certs button span{font-size:13px;color:var(--soft)}.certs button.on{background:var(--inv-bg);border-color:var(--inv-bg);color:var(--inv-ink)}.certs button.on span{color:var(--inv-soft)}.scen{display:inline-block;font-size:13px;color:var(--teal);background:var(--scen-bg);border-radius:99px;padding:4px 12px;margin:2px 0 10px;max-width:100%}
 .modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:22px 0}
 .mcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,24px);display:flex;flex-direction:column;gap:10px}
 .mcard.full{background:var(--inv-bg);color:var(--inv-ink);border-color:var(--inv-bg)}.mcard.full p,.mcard.full li{color:var(--inv-soft)}
@@ -319,14 +319,23 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 .jump{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
 .jump button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--soft);min-height:44px}
 .jump b{color:var(--ink)}
-.res{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px)}
-.big{font:700 clamp(44px,9vw,64px) Rubik,sans-serif;color:var(--accent);line-height:1}.big small{display:block;font:400 14px "Public Sans",sans-serif;color:var(--soft);margin-top:6px}
+.res{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px)}
+.big{font:700 clamp(38px,7vw,54px) Rubik,sans-serif;color:var(--accent);line-height:1.04}.big span{font-size:.46em;color:var(--soft);font-weight:600}.big small{display:block;font:400 14px "Public Sans",sans-serif;color:var(--soft);margin-top:8px;line-height:1.45}
+.award720{background:var(--ok-bg);border:2px solid var(--ok);border-radius:16px;padding:16px 20px;margin:0 0 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 0 0 4px var(--ok-bg);animation:glow720 2.6s ease-in-out infinite}
+@keyframes glow720{0%,100%{box-shadow:0 0 0 3px var(--ok-bg)}50%{box-shadow:0 0 0 7px var(--ok-bg)}}
+.award720 .ic{font-size:28px;line-height:1;flex:none}
+.award720 .txt{flex:1 1 260px}
+.award720 .k{display:block;font:700 12px Rubik,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-bottom:3px}
+.award720 b{display:block;font:700 clamp(17px,2.4vw,20px) Rubik,sans-serif;color:var(--ink)}
+.award720 .bon{font:700 12.5px Rubik,sans-serif;padding:7px 12px;border-radius:999px;background:var(--ok);color:#fff;white-space:nowrap}
+.gap720{background:var(--accent-bg);border:1px solid var(--accent);border-radius:12px;padding:11px 14px;margin:0 0 14px;font-size:14.5px;color:var(--ink)}
+.refnote{font-size:13px;color:var(--soft);margin:8px 0 12px;line-height:1.5}
 .drow{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:8px 12px;align-items:center;font-size:14px;margin-top:10px}
 .drow .tr{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.drow .tr i{display:block;height:100%}
 .drow b{text-align:right}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 14px}
 @media (max-width:700px){
-  .modes,.res,.stats{grid-template-columns:minmax(0,1fr)}
+  .certs,.modes,.res,.stats{grid-template-columns:minmax(0,1fr)}
   .exam{padding-bottom:164px}
   .ebar .sp{display:none}
   .ebar .in{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -345,6 +354,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 
 <div class="tip hide" id="tip"></div>
 
+<script src="/dev-bank.js"></script>
 <script>
 {
 /* ---------------- datos ---------------- */
@@ -374,8 +384,18 @@ const TOPICS=[
 const DOM_ES={P:"Definición de tareas y prompting",E:"Evaluación de salidas y control de calidad",S:"Selección de capacidad, modelo y contexto",W:"Diseño e integración de flujos",C:"Configuración y gestión del conocimiento",G:"Uso responsable, protección de datos y gobernanza"};
 const DOM_AR={A1:"Arquitectura agéntica y orquestación",A2:"Diseño de herramientas e integración MCP",A3:"Configuración y flujos de Claude Code",A4:"Prompt engineering y salida estructurada",A5:"Gestión de contexto y confiabilidad"};
 const W_AR={A1:27,A2:18,A3:20,A4:20,A5:15};
+const DOM_DEV={D1:"Agentes y workflows",D2:"Aplicaciones e integración",D3:"Claude Code",D4:"Evals, testing y debugging",D5:"Selección de modelo y optimización",D6:"Prompt y contexto",D7:"Seguridad",D8:"Tools y MCP"};
+const W_DEV={D1:17,D2:20,D3:8,D4:10,D5:12,D6:15,D7:8,D8:10};
 const SC_ES={CS:"Agente de soporte al cliente",CG:"Generación de código con Claude Code",MR:"Sistema de investigación multiagente",DP:"Productividad para desarrolladores",CI:"Claude Code en CI/CD",EX:"Extracción de datos estructurados"};
-const MODES={half:{n:30,min:60,name:"Simulacro corto"},full:{n:60,min:120,name:"Examen completo"}};
+const CERT_NAMES={assoc:"Associate",arch:"Architect",dev:"Developer"};
+const CERT_FULL={assoc:"Claude Certified Associate",arch:"Claude Certified Architect",dev:"Claude Certified Developer"};
+const MODES_BY_CERT={
+  assoc:{half:{n:35,min:60,name:"Simulacro corto"},full:{n:70,min:120,name:"Examen completo"}},
+  dev:{half:{n:35,min:60,name:"Simulacro corto"},full:{n:70,min:120,name:"Examen completo"}},
+  arch:{half:{n:30,min:60,name:"Simulacro corto"},full:{n:60,min:120,name:"Examen completo"}}
+};
+const modeOf=(c,m)=>(MODES_BY_CERT[c]||MODES_BY_CERT.assoc)[m];
+const scaledScore=(ok,n)=>n>0?Math.min(1000,Math.max(100,Math.round(100+900*(ok/n)))):100;
 const GLOSS=[
 ["hallucination","alucinación","contenido inventado que suena verosímil"],
 ["fabrication","invención","dato o cita sin respaldo en una fuente"],
@@ -497,7 +517,7 @@ window.addEventListener("resize",()=>$("chatBtn").classList.toggle("hide",view!=
 function drawHome(){
   $("hPct").textContent=allPct()+" %";
   $("mods").innerHTML=TOPICS.map(t=>`<button class="mod" data-go="${t.id}"><span class="num">Tópico ${t.n} · ${slidesOf(t).length} láminas</span><h3>${esc(t.t)}</h3><span>${esc(t.d)}</span><div class="bar"><i style="width:${topicPct(t)}%"></i></div></button>`).join("")
-   +`<button class="mod exam" data-go="examen"><span class="num">Meta final</span><h3>Examen de práctica</h3><span>Associate y Architect: 30 o 60 preguntas en inglés, con cronómetro y resultados por dominio.</span></button>`;
+   +`<button class="mod exam" data-go="examen"><span class="num">Meta final</span><h3>Examen de práctica</h3><span>Associate, Architect y Developer: simulacros en inglés con cronómetro, escala 100–1000 y resultados por dominio.</span></button>`;
   const pts=[[56,372],[142,342],[236,316],[130,256],[240,224],[362,246],[448,184],[344,130],[226,102],[336,44]];
   const done=TOPICS.map(t=>topicPct(t)>=100);
   let d=`M${pts[0][0]} ${pts[0][1]}`; for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];d+=` C${x0} ${(y0+y1)/2} ${x1} ${(y0+y1)/2} ${x1} ${y1}`}
@@ -634,23 +654,38 @@ $("cmode").textContent="Modo local: respuestas a partir de la guía.";
 
 /* ---------------- examen de práctica ---------------- */
 let E=null, eEs=false, filt="all", CERT=store.get("rumbo_cert","assoc");
-const XQ=()=>CERT==="arch"?QA:Q, XD=c=>(c||CERT)==="arch"?DOM_AR:DOM_ES;
-function quotas(n){const QQ=XQ(),ks=Object.keys(XD()),wt=k=>CERT==="arch"?W_AR[k]/100:QQ.filter(q=>q.d===k).length/QQ.length,raw=ks.map(k=>{const v=n*wt(k);return {k,f:Math.floor(v),r:v-Math.floor(v)}});
+if(!CERT_NAMES[CERT]) CERT="assoc";
+const QD=()=>window.QD||[];
+const XQ=()=>CERT==="arch"?QA:CERT==="dev"?QD():Q;
+const XD=c=>{const k=c||CERT;return k==="arch"?DOM_AR:k==="dev"?DOM_DEV:DOM_ES};
+function quotas(n){const QQ=XQ(),ks=Object.keys(XD()),wt=k=>CERT==="arch"?W_AR[k]/100:CERT==="dev"?W_DEV[k]/100:QQ.filter(q=>q.d===k).length/QQ.length,raw=ks.map(k=>{const v=n*wt(k);return {k,f:Math.floor(v),r:v-Math.floor(v)}});
   let left=n-raw.reduce((s,r)=>s+r.f,0);raw.slice().sort((a,b)=>b.r-a.r).slice(0,left).forEach(r=>r.f++);return Object.fromEntries(raw.map(r=>[r.k,r.f]))}
 function pick(n){const qt=quotas(n);let out=[];for(const k in qt){out=out.concat(shuf(XQ().filter(q=>q.d===k)).sort((a,b)=>(seenQ[a.id]||0)-(seenQ[b.id]||0)).slice(0,qt[k]))}return shuf(out)}
 function drawExamHome(){
   window._rumboAttempt=(window._rumboAttempt||0)+1;
   $("arcBanner").innerHTML="";
-  const QQ=XQ(),AR=CERT==="arch",fresh=QQ.filter(q=>!seenQ[q.id]).length;
-  $("examBox").innerHTML=`<div class="certs" role="tablist"><button class="${AR?"":"on"}" data-cert="assoc"><b>Associate</b><span>Foundations · ${Q.length} preguntas</span></button><button class="${AR?"on":""}" data-cert="arch"><b>Architect</b><span>Foundations · ${QA.length} preguntas por escenario</span></button></div><div class="dom">Meta final · ${AR?"Claude Certified Architect":"Claude Certified Associate"}</div><h2 style="font-size:clamp(28px,3.4vw,42px)">Examen de práctica</h2>
-  <p class="lead" style="color:var(--soft);max-width:680px">${AR?"Cada pregunta vive en uno de los seis escenarios del examen Architect (soporte, Claude Code, multiagente, productividad, CI/CD y extracción), con los pesos oficiales por dominio. ":""}Simula el examen real: preguntas en inglés, cronómetro y sin ver respuestas hasta el final. Si una pregunta se te complica, el botón «Ver en español» muestra la traducción.</p>
+  const QQ=XQ(),AR=CERT==="arch",DV=CERT==="dev",fresh=QQ.filter(q=>!seenQ[q.id]).length;
+  const mh=modeOf(CERT,"half"), mf=modeOf(CERT,"full");
+  const leadExtra=AR
+    ?"Cada pregunta vive en uno de los seis escenarios del examen Architect (soporte, Claude Code, multiagente, productividad, CI/CD y extracción), con los pesos oficiales por dominio. "
+    :DV
+      ?"Preguntas alineadas a la guía oficial CCDV-F v1.1 (8 dominios: agentes, integración, Claude Code, evals, selección de modelo, prompts, seguridad y MCP). "
+      :"";
+  const halfDom=AR?"Cinco dominios":DV?"Ocho dominios":"Seis dominios";
+  const fullNote=AR?"Sin cambios · 27/18/20/20/15":DV?"60 calificadas + 10 sin puntaje · 20/17/15/12/10/10/8/8":"60 calificadas + 10 sin puntaje · v1.1";
+  $("examBox").innerHTML=`<div class="certs" role="tablist">
+    <button class="${CERT==="assoc"?"on":""}" data-cert="assoc"><b>Associate</b><span>Foundations · ${Q.length} preguntas</span></button>
+    <button class="${AR?"on":""}" data-cert="arch"><b>Architect</b><span>Foundations · ${QA.length} preguntas</span></button>
+    <button class="${DV?"on":""}" data-cert="dev"><b>Developer</b><span>Foundations v1.1 · ${QD().length} preguntas</span></button>
+  </div><div class="dom">Meta final · ${CERT_FULL[CERT]}</div><h2 style="font-size:clamp(28px,3.4vw,42px)">Examen de práctica</h2>
+  <p class="lead" style="color:var(--soft);max-width:680px">${leadExtra}Simula el examen real: preguntas en inglés, cronómetro, escala de referencia 100–1000 (umbral 720) y sin ver respuestas hasta el final. Si una pregunta se te complica, el botón «Ver en español» muestra la traducción.</p>
   <div class="modes">
-   <div class="mcard"><h3>Simulacro corto</h3><p>La mitad del examen oficial, para medir tu nivel y ganar velocidad de lectura.</p><ul><li><b>30</b> preguntas</li><li><b>60</b> minutos</li><li>${AR?"Cinco dominios":"Seis dominios"}</li></ul><button class="btn dark" data-mode="half">Empezar simulacro →</button></div>
-   <div class="mcard full"><h3>Examen completo</h3><p>Igual que el día del examen: las mismas preguntas puntuadas y el mismo tiempo.</p><ul><li><b>60</b> preguntas</li><li><b>120</b> minutos</li><li>${AR?"Pesos oficiales: 27/18/20/20/15":"Ponderado por dominio"}</li></ul><button class="btn pri" data-mode="full">Empezar examen completo →</button></div>
+   <div class="mcard"><h3>Simulacro corto</h3><p>La mitad del examen oficial, para medir tu nivel y ganar velocidad de lectura.</p><ul><li><b>${mh.n}</b> preguntas</li><li><b>${mh.min}</b> minutos</li><li>${halfDom}</li></ul><button class="btn dark" data-mode="half">Empezar simulacro →</button></div>
+   <div class="mcard full"><h3>Examen completo</h3><p>Igual que el día del examen: formato oficial vigente y mismo tiempo límite.</p><ul><li><b>${mf.n}</b> preguntas</li><li><b>${mf.min}</b> minutos</li><li>${fullNote}</li></ul><button class="btn pri" data-mode="full">Empezar examen completo →</button></div>
   </div>
   <div class="chk"><label><input type="checkbox" id="optFs" checked> Abrir en pantalla completa al empezar</label><label><input type="checkbox" id="optGl" checked> Resaltar términos clave en inglés</label></div>
-  <div class="bank">Banco: ${fresh} de ${QQ.length} preguntas aún sin ver<div class="meter"><i style="width:${100*(QQ.length-fresh)/QQ.length}%"></i></div><button class="link" id="resetQ">Reiniciar rotación</button></div>
-  <p style="font-size:14px;color:var(--soft);margin-top:18px">Cada intento elige primero las preguntas que menos has visto, equilibradas por dominio. Atajos: <b>A–E</b> para responder, <b>← →</b> para moverte, <b>T</b> para traducir y <b>M</b> para marcar.</p>`;
+  <div class="bank">Banco: ${fresh} de ${QQ.length} preguntas aún sin ver<div class="meter"><i style="width:${QQ.length?100*(QQ.length-fresh)/QQ.length:0}%"></i></div><button class="link" id="resetQ">Reiniciar rotación</button></div>
+  <p style="font-size:14px;color:var(--soft);margin-top:18px">Cada intento elige primero las preguntas que menos has visto, equilibradas por dominio. Superar <b>720/1000</b> otorga <b>+500 pts bonus</b> en el ranking. Atajos: <b>A–E</b> para responder, <b>← →</b> para moverte, <b>T</b> para traducir y <b>M</b> para marcar.</p>`;
   $("examBox").querySelectorAll("[data-cert]").forEach(b=>b.onclick=()=>{CERT=b.dataset.cert;store.set("rumbo_cert",CERT);window.confirmReset=0;drawExamHome()});
   $("resetQ").onclick=()=>{if(window.confirmReset){XQ().forEach(q=>delete seenQ[q.id]);store.set("rumbo_seenQ",seenQ);window.confirmReset=0;drawExamHome()}else{window.confirmReset=1;$("resetQ").textContent="Pulsa otra vez para confirmar"}};
 }
@@ -658,7 +693,7 @@ $("examBox").addEventListener("click",e=>{const m=e.target.closest("[data-mode]"
 function startExam(mode,opts){
   const fs=opts?!!opts.optFs:($("optFs")?$("optFs").checked:false);
   const gl=opts?opts.optGl!==false:($("optGl")?$("optGl").checked:true);
-  const md=MODES[mode];
+  const md=modeOf(CERT,mode);
   const items=pick(md.n).map(q=>({q,ord:shuf(q.o.map((_,i)=>i)),sel:[],flag:false}));
   items.forEach(it=>seenQ[it.q.id]=(seenQ[it.q.id]||0)+1); store.set("rumbo_seenQ",seenQ);
   const attemptId=(window._rumboAttempt=(window._rumboAttempt||0)+1);
@@ -671,7 +706,7 @@ function drawExam(){
   if(E.stage==="review") return drawReview();
   const it=E.items[E.i], q={...it.q,o:it.ord.map(i=>it.q.o[i]),oe:it.ord.map(i=>it.q.oe[i])}, a={sel:it.sel.map(x=>it.ord.indexOf(x)),done:false};
   const card=qCard(q,E.i,a,eEs,null);
-  $("examBox").innerHTML=`<div class="prog"><i style="width:${100*(E.i+1)/E.items.length}%"></i></div><div class="dom">${MODES[E.mode].name}${it.flag?" · Marcada para revisar":""}</div>${it.q.s?`<div class="scen">Escenario · ${SC_ES[it.q.s]}</div>`:""}${E.gl?card:card.replace(/<span class="term"[^>]*>(.*?)<\/span>/g,"$1")}</div>`;
+  $("examBox").innerHTML=`<div class="prog"><i style="width:${100*(E.i+1)/E.items.length}%"></i></div><div class="dom">${CERT_NAMES[E.cert]} · ${modeOf(E.cert,E.mode).name}${it.flag?" · Marcada para revisar":""}</div>${it.q.s?`<div class="scen">Escenario · ${SC_ES[it.q.s]}</div>`:""}${E.gl?card:card.replace(/<span class="term"[^>]*>(.*?)<\/span>/g,"$1")}</div>`;
   $("eLang").textContent=eEs?"Ocultar español":"Ver en español"; $("eLang").classList.toggle("on",eEs);
   $("eFlag").classList.toggle("on",it.flag); $("ePrev").disabled=E.i===0;
   $("eNext").textContent=E.i===E.items.length-1?"Revisar y enviar →":"Siguiente →";
@@ -697,18 +732,23 @@ function drawReview(){
 function finish(timeout){
   E.done=true; clearInterval(window._tk); setFs(false); $("ebar").classList.add("hide");
   let ok=0;const per={};E.items.forEach(it=>{const c=it.sel.length===it.q.a.length&&it.q.a.every(x=>it.sel.includes(x));it.ok=c;if(c)ok++;(per[it.q.d]=per[it.q.d]||{n:0,ok:0}).n++;if(c)per[it.q.d].ok++});
-  const maxSecs=MODES[E.mode].min*60, rawSecs=Math.max(0,Math.round((Date.now()-E.t0)/1000)), secs=Math.min(rawSecs,maxSecs);
-  E.score={ok,pct:Math.round(100*ok/E.items.length),min:Math.min(Math.round(secs/60),MODES[E.mode].min),timeout,per};
+  const md=modeOf(E.cert,E.mode), maxSecs=md.min*60, rawSecs=Math.max(0,Math.round((Date.now()-E.t0)/1000)), secs=Math.min(rawSecs,maxSecs);
+  const scaled=scaledScore(ok,E.items.length), passed=scaled>=720;
+  E.score={ok,pct:Math.round(100*ok/E.items.length),scaled,passed,min:Math.min(Math.round(secs/60),md.min),timeout,per};
   show("exam"); drawResults();
-  window.onRumboFinish&&window.onRumboFinish({cert:E.cert,mode:E.mode,ok,n:E.items.length,secs,attemptId:E.attemptId});
+  window.onRumboFinish&&window.onRumboFinish({cert:E.cert,mode:E.mode,ok,n:E.items.length,secs,scaled,passed,attemptId:E.attemptId});
 }
 function drawResults(){
-  const {ok,pct,min,timeout,per}=E.score, L="ABCDE";
+  const {ok,pct,scaled,passed,min,timeout,per}=E.score, md=modeOf(E.cert,E.mode), L="ABCDE";
   const list=E.items.map((it,k)=>({it,k})).filter(({it})=>filt==="all"||(filt==="wrong"&&!it.ok)||(filt==="flag"&&it.flag));
-  $("examBox").innerHTML=`<div class="dom">${E.cert==="arch"?"Architect":"Associate"} · ${MODES[E.mode].name}${timeout?" · Se acabó el tiempo":""}</div><h2 style="margin-bottom:16px">Tus resultados</h2>
-   <div class="res"><div class="big">${pct} %<small>${ok} de ${E.items.length} correctas · ${min} de ${MODES[E.mode].min} min</small></div>
-   <div><p style="margin:0 0 6px"><b>${pct>=75?"Vas bien encaminado.":"Sigue practicando."}</b> Meta de práctica: 75 %. El examen real usa un puntaje escalado (aprueba con 720/1000) y Anthropic no publica su equivalencia en porcentaje.</p>
-   ${Object.keys(XD(E.cert)).filter(k=>per[k]).map(k=>{const p=Math.round(100*per[k].ok/per[k].n);return `<div class="drow"><span>${XD(E.cert)[k]}</span><div class="tr"><i style="width:${p}%;background:${p>=75?"var(--teal)":p>=50?"#6a9bcc":"var(--accent)"}"></i></div><b>${per[k].ok}/${per[k].n}</b></div>`}).join("")}</div></div>
+  const awardHtml=passed
+    ?`<div class="award720" role="status"><span class="ic" aria-hidden="true">🏆</span><div class="txt"><span class="k">Premiación 720+ · Nivel certificación</span><b>¡APROBADO! Superaste el umbral de 720/1000</b></div><span class="bon">+500 PTS BONUS EN RANKING</span></div>`
+    :`<div class="gap720"><b>Sigue practicando.</b> Te faltaron <b>${720-scaled} pts</b> para alcanzar el umbral de 720/1000.</div>`;
+  $("examBox").innerHTML=`<div class="dom">${CERT_NAMES[E.cert]} · ${md.name}${timeout?" · Se acabó el tiempo":""}</div><h2 style="margin-bottom:16px">Tus resultados</h2>
+   ${awardHtml}
+   <div class="res"><div class="big">${scaled}<span> / 1000</span><small>${pct} % · ${ok} de ${E.items.length} correctas · ${min} de ${md.min} min</small></div>
+   <div><p class="refnote" style="margin-top:0">Puntaje escalado de referencia (100–1000). 720 puntos no equivale a un porcentaje fijo oficial; Anthropic no publica la curva de conversión.</p>
+   ${Object.keys(XD(E.cert)).filter(k=>per[k]).map(k=>{const p=Math.round(100*per[k].ok/per[k].n);return `<div class="drow"><span>${XD(E.cert)[k]}</span><div class="tr"><i style="width:${p}%;background:${p>=75?"var(--ok)":p>=50?"var(--teal)":"var(--accent)"}"></i></div><b>${per[k].ok}/${per[k].n}</b></div>`}).join("")}</div></div>
    <div class="filters"><button class="btn ${filt==="all"?"on":""}" data-f="all">Todas</button><button class="btn ${filt==="wrong"?"on":""}" data-f="wrong">Incorrectas o en blanco</button><button class="btn ${filt==="flag"?"on":""}" data-f="flag">Marcadas</button><span style="flex:1"></span><button class="btn ${eEs?"on":""}" id="resLang">${eEs?"Ocultar español":"Ver en español"}</button></div>
    ${list.map(({it,k})=>{const q=it.q;return `<div class="qitem"><div class="qh"><b style="color:var(--ink)">Pregunta ${k+1}</b><span class="pill ${it.ok?"":"mm"}">${it.ok?"Correcta":it.sel.length?"Incorrecta":"Sin responder"}</span><span>${XD(E.cert)[q.d]}${q.s?" · "+SC_ES[q.s]:""}</span></div>
      <p class="qtext">${esc(q.q)}</p>${eEs?`<p class="es">${esc(q.qe)}</p>`:""}
@@ -786,8 +826,10 @@ route();
       const idx=d.board.findIndex(x=>!x.cpu&&(x.key||Player.key(x.name))===meKey);
       const pos=idx+1, best=idx>=0?d.board[idx]:null;
       const rec=best&&best.best.points===r.points;
+      const certLbl=s.cert==="arch"?"Architect":s.cert==="dev"?"Developer":"Associate";
+      const bonusTxt=r.passed?" · 🏆 +500 BONUS 720+":"";
       const rankTxt=pos>0?`Puesto #${pos} de ${d.board.length} · `:"";
-      box.innerHTML=`<div class="in"><span>${rec?"🏆 ¡Nuevo récord personal!":"Partida guardada"}</span><b>${r.points.toLocaleString("es-PE")} pts</b><span>${rankTxt}${s.cert==="arch"?"Architect":"Associate"} ${s.mode==="full"?"completo":"corto"}</span><a href="/#ranking" onclick="try{localStorage.setItem('rumbo_board','${s.cert}');localStorage.setItem('rumbo_bmode','${s.mode}')}catch(e){}">Ver ranking →</a></div>`;
+      box.innerHTML=`<div class="in"><span>${rec?"🏆 ¡Nuevo récord personal!":"Partida guardada"}${bonusTxt}</span><b>${r.points.toLocaleString("es-PE")} pts</b><span>${rankTxt}${certLbl} ${s.mode==="full"?"completo":"corto"}${r.scaled?` · ${r.scaled}/1000`:""}</span><a href="/#ranking" onclick="try{localStorage.setItem('rumbo_board','${s.cert}');localStorage.setItem('rumbo_bmode','${s.mode}')}catch(e){}">Ver ranking →</a></div>`;
     }catch(e){
       if(stale()) return;
       box.innerHTML=`<div class="in"><span>No se guardó el puntaje: ${esc(e.message)}</span></div>`;
@@ -801,7 +843,7 @@ route();
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const POOL=["PROMPTZILLA","TOKENATOR","HOOK_HERO","MCP_MASTER","BUG_HUNTER","AGENT_ZERO","STOP_REASON","FEW_SHOT","ZERO_SHOT","CACHE_KING","LOOP_LORD","SUBAGENT","JSON_NINJA","PLAN_MODE","CTX_WIZARD","EVAL_ACE","TOOL_TITAN","NEO_PROMPT","BYTE_INCA","CHASQUI_AI","CONDOR_AI","PISCO_PROMPT"];
   const pick=()=>{const a=POOL.slice().sort(()=>Math.random()-.5).slice(0,5);return a.map(n=>Math.random()<.35?(n.slice(0,9)+"_"+Math.floor(10+Math.random()*89)).slice(0,12):n)};
-  const LBL={half:"Simulacro corto · 30 preguntas",full:"Examen completo · 60 preguntas"};
+  const lblOf=(cert,mode)=>{const n=cert==="arch"?(mode==="full"?60:30):(mode==="full"?70:35);return `${mode==="full"?"Examen completo":"Simulacro corto"} · ${n} preguntas`};
   let activeClose=null;
   window.rumboGate=(mode,cert,start)=>{
     if(activeClose) activeClose(false);
@@ -816,9 +858,10 @@ route();
     };
     activeClose=done;
     document.addEventListener("keydown",onKey);
-    const head=`<p class="k">${cert==="arch"?"ARCHITECT":"ASSOCIATE"} · ${mode==="full"?"COMPLETO":"CORTO"}</p>`;
+    const certTag=cert==="arch"?"ARCHITECT":cert==="dev"?"DEVELOPER":"ASSOCIATE";
+    const head=`<p class="k">${certTag} · ${mode==="full"?"COMPLETO":"CORTO"}</p>`;
     const ready=name=>{
-      g.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="gTitle">${head}<h3 id="gTitle">Jugador listo</h3><p class="me">${esc(name)}</p><p class="sub">${LBL[mode]}. Tu puntaje entrará a la tabla del simulacro ${mode==="full"?"completo":"corto"}.</p>
+      g.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="gTitle">${head}<h3 id="gTitle">Jugador listo</h3><p class="me">${esc(name)}</p><p class="sub">${lblOf(cert,mode)}. Tu puntaje entrará a la tabla del simulacro ${mode==="full"?"completo":"corto"}.</p>
         <div class="row"><button type="button" class="go" id="gGo">▶ PRESS START</button><button type="button" class="ln" id="gSwitch">No soy ${esc(name)}</button><span style="flex:1"></span><button type="button" class="ln" id="gX">Cancelar</button></div></div>`;
       document.getElementById("gGo").onclick=()=>{done(false);start()};
       document.getElementById("gSwitch").onclick=()=>{Player.logout();const chip=document.getElementById("pchip");if(chip)chip.textContent="";ask()};
@@ -826,7 +869,7 @@ route();
       document.getElementById("gGo").focus();
     };
     const ask=()=>{
-      g.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="gTitle">${head}<h3 id="gTitle">INSERT NAME <span class="blink">_</span></h3><p class="sub">Elige tu apodo de arcade para entrar al ranking. De 3 a 12 letras o números; cada apodo es único.</p>
+      g.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="gTitle">${head}<h3 id="gTitle">INSERT NAME <span class="blink">_</span></h3><p class="sub">Elige tu apodo de arcade para entrar al ranking. De 3 a 12 letras, números, #, _ o -; cada apodo es único.</p>
         <form id="gF"><input id="gN" maxlength="12" placeholder="TU APODO" autocomplete="off" aria-label="Tu apodo"></form>
         <div class="chips" id="gC">${pick().map(n=>`<button type="button" data-n="${n}">${n}</button>`).join("")}<button type="button" id="gMore" title="Otras sugerencias" aria-label="Otras sugerencias">↻</button></div>
         <div class="msg" id="gM"></div>

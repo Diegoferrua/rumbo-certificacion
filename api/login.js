@@ -12,7 +12,7 @@ export default async function handler(req, res) {
     return send(res, 400, { error: "Solicitud inválida." });
   }
   const name = cleanName(b.name), token = String(b.token || "");
-  if (!name) return send(res, 400, { error: "Usa de 3 a 12 letras, números, _ o -." });
+  if (!name) return send(res, 400, { error: "Usa de 3 a 12 letras, números, #, _ o -." });
   if (token.length < 16) return send(res, 400, { error: "Token inválido." });
   try {
     const p = await playerOf(name, token);
