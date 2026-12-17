@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clases · Rumbo a la certificación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1726;--panel:#18243a;--line:#2b3b58;--ink:#f6f3ec;--soft:#a9b6c9;--accent:#f2a58f;--gold:#ffd166}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:14px clamp(14px,3vw,32px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font:12px "Press Start 2P";color:var(--accent);text-decoration:none}
+.decks{display:flex;gap:6px;margin-left:12px}.decks button{font:10px "Press Start 2P";padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer}
+.decks button.on{background:var(--accent);color:#1b2a41;border-color:var(--accent)}
+header nav{margin-left:auto;display:flex;gap:8px}.nb{font:600 14px Inter;text-decoration:none;padding:8px 13px;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - 60px)}
+aside{border-right:1px solid var(--line);padding:18px 12px;overflow:auto;max-height:calc(100vh - 60px);position:sticky;top:0}
+aside button{display:block;width:100%;text-align:left;font:14px/1.35 Inter;color:var(--soft);background:none;border:0;border-radius:10px;padding:10px 12px;cursor:pointer}
+aside button b{display:block;color:var(--ink);font-weight:600}aside button.on{background:var(--panel);box-shadow:inset 3px 0 0 var(--accent)}
+main{padding:clamp(14px,3vw,32px);min-width:0}
+.meta{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}.meta h1{font-size:clamp(18px,2.2vw,24px);margin:0}.meta span{color:var(--soft);font-size:14px;white-space:nowrap;margin-left:auto}
+.stage{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 18px 40px rgba(0,0,0,.4)}.stage img{width:100%;height:100%;object-fit:contain;display:block}
+.ctrl{display:flex;gap:10px;margin:14px 0;align-items:center}
+.btn{font:600 15px Inter;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.btn.pri{background:#b8452e;border-color:#b8452e}
+.btn:disabled{opacity:.4;cursor:default}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.strip button{flex:0 0 auto;width:120px;border:2px solid transparent;border-radius:8px;padding:0;background:none;cursor:pointer;opacity:.7}
+.strip button.on{border-color:var(--gold);opacity:1}.strip img{width:100%;display:block;border-radius:6px}
+.play{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.play p{margin:0;color:var(--soft)}.play a{margin-left:auto;font:11px "Press Start 2P";background:#b8452e;color:#fff;text-decoration:none;padding:12px 14px;border-radius:10px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}aside{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;gap:6px}aside button{flex:0 0 220px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/">RUMBO ▸ CERT</a><div class="decks"><button data-d="assoc">ASSOCIATE</button><button data-d="arch">ARCHITECT</button></div><nav><a class="nb" href="/practica.html#examen">Práctica</a><a class="nb" href="/#ranking">Ranking</a></nav></header>
+<div class="wrap"><aside id="secs"></aside>
+<main>
+ <div class="meta"><h1 id="title"></h1><span id="count"></span></div>
+ <div class="stage"><img id="img" alt=""></div>
+ <div class="ctrl"><button class="btn" id="prev">← Anterior</button><button class="btn pri" id="next">Siguiente →</button><span style="flex:1"></span><span style="color:var(--soft);font-size:13px">Usa ← → del teclado</span></div>
+ <div class="strip" id="strip"></div>
+ <div class="play"><p id="playTxt"></p><a id="playLink" href="#">▶ PRACTICAR</a></div>
+</main></div>
+<script src="/decks.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let D="assoc", i=1;
+const src=(d,n)=>`/slides/${d}/${String(n).padStart(2,"0")}.jpg`;
+function parse(){const m=location.hash.match(/^#(assoc|arch)(?:-(\d+))?/);if(m){D=m[1];i=Math.min(Math.max(+(m[2]||1),1),DECKS[D].titles.length)}}
+function draw(){
+  const k=DECKS[D], n=k.titles.length, sec=k.secs.find(s=>i>=s.from&&i<=s.to);
+  document.querySelectorAll(".decks button").forEach(b=>b.classList.toggle("on",b.dataset.d===D));
+  $("secs").innerHTML=k.secs.map((s,j)=>`<button data-j="${j}" class="${s===sec?"on":""}"><b>${s.t}</b>Láminas ${s.from}–${s.to}</button>`).join("");
+  $("img").src=src(D,i); $("img").alt=k.titles[i-1]||"";
+  $("title").textContent=k.titles[i-1]||k.name; $("count").textContent=`${i} / ${n}`;
+  $("prev").disabled=i===1; $("next").disabled=i===n;
+  $("strip").innerHTML=[...Array(sec.to-sec.from+1)].map((_,j)=>{const x=sec.from+j;return `<button data-n="${x}" class="${x===i?"on":""}" title="${k.titles[x-1]||""}"><img loading="lazy" src="${src(D,x)}" alt=""></button>`}).join("");
+  $("strip").querySelector(".on")?.scrollIntoView({block:"nearest",inline:"center"});
+  $("playTxt").textContent=`¿Listo para medirte? Simulacro ${k.name} con cronómetro y ranking.`;
+  $("playLink").href=`/practica.html?cert=${D}#examen`;
+  if(i<n){new Image().src=src(D,i+1)}
+  history.replaceState(null,"",`#${D}-${i}`);
+}
+function go(n){i=n;draw();window.scrollTo({top:0})}
+$("prev").onclick=()=>i>1&&go(i-1); $("next").onclick=()=>i<DECKS[D].titles.length&&go(i+1);
+$("secs").onclick=e=>{const b=e.target.closest("[data-j]");if(b)go(DECKS[D].secs[+b.dataset.j].from)};
+$("strip").onclick=e=>{const b=e.target.closest("[data-n]");if(b){i=+b.dataset.n;draw()}};
+document.querySelectorAll(".decks button").forEach(b=>b.onclick=()=>{D=b.dataset.d;go(1)});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+parse();draw();
+</script>
+</body>
+</html>
