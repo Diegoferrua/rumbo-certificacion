@@ -4,92 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clases · CertiClaude</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  color-scheme:light;
-  --bg:#FAF9F5;
-  --surface:#FFFFFF;
-  --subtle:#F2F0E8;
-  --line:#E5E2D9;
-  --line2:#CBC6BA;
-  --ink:#141413;
-  --soft:#6B6860;
-  --accent:#D97757;
-  --accent-bg:#FAF0EB;
-  --f-serif:"Source Serif 4",Georgia,serif;
-  --f-sans:"Inter",system-ui,-apple-system,sans-serif;
-}
+:root{--bg:#0f1726;--panel:#18243a;--line:#2b3b58;--ink:#f6f3ec;--soft:#a9b6c9;--accent:#f2a58f;--gold:#ffd166}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-header{display:flex;align-items:center;gap:10px 14px;padding:10px clamp(14px,3vw,32px);min-height:62px;border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;z-index:30;background:var(--surface)}
-.logo{text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
-.mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font:600 19px/1 var(--f-serif);flex:none}
-.logo-t{display:flex;flex-direction:column;gap:1px}
-.logo-t b{font:600 15.5px/1.15 var(--f-sans);color:var(--ink)}
-.logo-t small{font:400 12px/1.2 var(--f-sans);color:var(--soft)}
-.decks{display:inline-flex;gap:4px;margin-left:8px;background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:4px}
-.decks button{font:500 13px var(--f-sans);padding:0 14px;min-height:36px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--soft);cursor:pointer;transition:background .15s,color .15s}
-.decks button:hover{color:var(--ink)}
-.decks button.on{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:0 1px 2px rgba(20,20,19,.06)}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:clip}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px 12px;padding:12px clamp(14px,3vw,32px);border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;z-index:30;background:var(--bg)}
+.logo{font:clamp(10px,2.2vw,13px) "Press Start 2P",monospace;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block;flex:none}
+.decks{display:flex;gap:6px;margin-left:8px;flex-wrap:wrap}
+.decks button{font:clamp(9px,1.5vw,10px) "Press Start 2P",monospace;padding:0 12px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;transition:border-color .15s}
+.decks button:hover{border-color:var(--accent)}
+.decks button.on{background:var(--accent);color:#1b2a41;border-color:var(--accent)}
 header nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.nb{font:500 14px var(--f-sans);text-decoration:none;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--surface);cursor:pointer;transition:border-color .15s,background .15s}
-.nb:hover{border-color:var(--line2);background:var(--bg)}
-.idx-btn{display:none;align-items:center;gap:8px;font:500 14px var(--f-sans);padding:0 14px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.idx-btn:hover{border-color:var(--line2)}
-.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - 63px)}
-aside{border-right:1px solid var(--line);padding:16px 12px;overflow-y:auto;max-height:calc(100vh - 63px);position:sticky;top:63px;background:var(--surface)}
+.nb{font:600 14px Inter,system-ui,sans-serif;text-decoration:none;padding:0 13px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:transparent;cursor:pointer}
+.nb:hover{border-color:var(--accent)}
+.idx-btn{display:none;align-items:center;gap:8px;font:600 14px Inter,system-ui,sans-serif;padding:0 14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.idx-btn:hover{border-color:var(--accent)}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - 69px)}
+aside{border-right:1px solid var(--line);padding:16px 12px;overflow-y:auto;max-height:calc(100vh - 69px);position:sticky;top:69px;background:var(--bg)}
 .aside-h{display:none;align-items:center;justify-content:space-between;padding:4px 8px 12px;border-bottom:1px solid var(--line);margin-bottom:10px}
-.aside-h b{font:600 12px var(--f-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.aside-x{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px;min-width:40px;min-height:40px;font-size:20px;cursor:pointer}
-aside .sec-list button{display:block;width:100%;text-align:left;font:13.5px/1.4 var(--f-sans);color:var(--soft);background:none;border:0;border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer;transition:background .12s}
-aside .sec-list button:hover{background:var(--bg)}
-aside .sec-list button b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
-aside .sec-list button.on{background:var(--accent-bg);box-shadow:inset 3px 0 0 var(--accent)}
-.backdrop{display:none;position:fixed;inset:0;background:rgba(20,20,19,.38);z-index:45}
+.aside-h b{font:11px "Press Start 2P",monospace;color:var(--gold)}
+.aside-x{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+aside .sec-list button{display:block;width:100%;text-align:left;font:14px/1.35 Inter,system-ui,sans-serif;color:var(--soft);background:none;border:0;border-radius:10px;padding:11px 12px;min-height:44px;cursor:pointer}
+aside .sec-list button:hover{background:rgba(24,36,58,.65)}
+aside .sec-list button b{display:block;color:var(--ink);font-weight:600}
+aside .sec-list button.on{background:var(--panel);box-shadow:inset 3px 0 0 var(--accent)}
+.backdrop{display:none;position:fixed;inset:0;background:rgba(6,10,20,.65);z-index:45}
 .backdrop.open{display:block}
-main{padding:clamp(16px,3vw,32px);min-width:0;max-width:1040px;width:100%;margin:0 auto}
+main{padding:clamp(14px,3vw,32px);min-width:0}
 .bar-mob{display:none;align-items:center;gap:10px;margin-bottom:12px}
 .bar-mob .sec-cur{font-size:13px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.meta{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.meta h1{font:500 clamp(20px,2.6vw,28px)/1.2 var(--f-serif);margin:0;color:var(--ink)}
-.meta span{color:var(--soft);font:500 13.5px var(--f-sans);font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
-.stage{background:#141413;border:1px solid var(--line);border-radius:16px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 14px 36px -22px rgba(20,20,19,.35)}
+.meta{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.meta h1{font-size:clamp(17px,2.4vw,24px);margin:0;line-height:1.3}
+.meta span{color:var(--soft);font-size:14px;white-space:nowrap;margin-left:auto}
+.stage{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .stage img{width:100%;height:100%;object-fit:contain;display:block}
-.ctrl{display:flex;gap:10px;margin:16px 0 14px;align-items:center;flex-wrap:wrap}
-.btn{font:500 14.5px var(--f-sans);padding:0 18px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:border-color .15s,background .15s,opacity .15s}
-.btn:hover:not(:disabled){border-color:var(--line2);background:var(--bg)}
-.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn.pri:hover:not(:disabled){background:var(--ink);opacity:.88}
-.btn:disabled{opacity:.38;cursor:default}
-.khint{color:var(--soft);font-size:13px;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
-.khint kbd{background:var(--subtle);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font:600 11px var(--f-sans);color:var(--soft)}
-.strip{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:4px 2px 10px}
-.strip button{flex:0 0 auto;width:122px;scroll-snap-align:center;border:2px solid transparent;border-radius:10px;padding:0;background:var(--surface);cursor:pointer;opacity:.7;transition:opacity .15s,border-color .15s}
-.strip button:hover{opacity:.92}
-.strip button.on{border-color:var(--accent);opacity:1}
-.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:8px}
-.play{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ctrl{display:flex;gap:10px;margin:14px 0;align-items:center;flex-wrap:wrap}
+.btn{font:600 15px Inter,system-ui,sans-serif;padding:0 16px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.btn.pri{background:#b8452e;border-color:#b8452e;color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.khint{color:var(--soft);font-size:13px;margin-left:auto}
+.strip{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:2px 2px 10px}
+.strip button{flex:0 0 auto;width:120px;scroll-snap-align:center;border:2px solid transparent;border-radius:8px;padding:0;background:none;cursor:pointer;opacity:.72}
+.strip button.on{border-color:var(--gold);opacity:1}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px}
+.play{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .play p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.5}
-.play a{margin-left:auto;font:500 14px var(--f-sans);background:var(--ink);color:#fff;text-decoration:none;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;white-space:nowrap;transition:opacity .15s}
-.play a:hover{opacity:.88}
+.play a{margin-left:auto;font:11px "Press Start 2P",monospace;background:#b8452e;color:#fff;text-decoration:none;padding:0 16px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;white-space:nowrap}
 @media (max-width:900px){
   .wrap{grid-template-columns:minmax(0,1fr)}
   .idx-btn{display:inline-flex}
   .bar-mob{display:flex}
-  aside{position:fixed;left:0;top:0;bottom:0;width:min(320px,86vw);max-height:100dvh;z-index:50;border-right:1px solid var(--line);box-shadow:16px 0 40px rgba(20,20,19,.18);transform:translateX(-105%);transition:transform .22s ease}
+  aside{position:fixed;left:0;top:0;bottom:0;width:min(320px,86vw);max-height:100dvh;z-index:50;border-right:1px solid var(--line);box-shadow:16px 0 40px rgba(0,0,0,.5);transform:translateX(-105%);transition:transform .22s ease}
   aside.open{transform:none}
   .aside-h{display:flex}
 }
 @media (max-width:640px){
   header{position:static}
-  .logo-t small{display:none}
   .decks{margin-left:0;width:100%;order:3}
-  .decks button{flex:1 1 auto;min-height:40px}
-  .ctrl .btn{flex:1 1 130px;min-height:46px}
+  .decks button{flex:1 1 auto}
+  .ctrl .btn{flex:1 1 130px}
   .khint{display:none}
   .strip button{width:96px}
   .play a{margin-left:0;width:100%}
@@ -99,13 +76,10 @@ main{padding:clamp(16px,3vw,32px);min-width:0;max-width:1040px;width:100%;margin
 </head>
 <body>
 <header>
-  <a class="logo" href="/">
-    <span class="mark" aria-hidden="true">C</span>
-    <span class="logo-t"><b>CertiClaude</b><small>Clases en láminas</small></span>
-  </a>
+  <a class="logo" href="/"><i aria-hidden="true"></i>CERTICLAUDE</a>
   <div class="decks" role="tablist" aria-label="Certificación">
-    <button type="button" data-d="assoc">Associate</button>
-    <button type="button" data-d="arch">Architect</button>
+    <button type="button" data-d="assoc">ASSOCIATE</button>
+    <button type="button" data-d="arch">ARCHITECT</button>
   </div>
   <nav aria-label="Navegación principal">
     <a class="nb" href="/practica.html#examen">Práctica</a>
@@ -115,7 +89,7 @@ main{padding:clamp(16px,3vw,32px);min-width:0;max-width:1040px;width:100%;margin
 <div class="backdrop" id="backdrop"></div>
 <div class="wrap">
   <aside id="drawer" aria-label="Índice de temas">
-    <div class="aside-h"><b>Índice</b><button type="button" class="aside-x" id="closeIdx" aria-label="Cerrar índice">×</button></div>
+    <div class="aside-h"><b>ÍNDICE</b><button type="button" class="aside-x" id="closeIdx" aria-label="Cerrar índice">×</button></div>
     <div class="sec-list" id="secs"></div>
   </aside>
   <main>
@@ -126,12 +100,12 @@ main{padding:clamp(16px,3vw,32px);min-width:0;max-width:1040px;width:100%;margin
     <div class="meta"><h1 id="title"></h1><span id="count"></span></div>
     <div class="stage"><img id="img" alt=""></div>
     <div class="ctrl">
-      <button type="button" class="btn" id="prev">‹ Anterior</button>
-      <button type="button" class="btn pri" id="next">Siguiente ›</button>
-      <span class="khint"><kbd>←</kbd><kbd>→</kbd> navegar</span>
+      <button type="button" class="btn" id="prev">← Anterior</button>
+      <button type="button" class="btn pri" id="next">Siguiente →</button>
+      <span class="khint">Usa ← → del teclado</span>
     </div>
     <div class="strip" id="strip" aria-label="Miniaturas de la sección"></div>
-    <div class="play"><p id="playTxt"></p><a id="playLink" href="#">Practicar simulacro →</a></div>
+    <div class="play"><p id="playTxt"></p><a id="playLink" href="#">▶ PRACTICAR</a></div>
   </main>
 </div>
 <script src="/decks.js"></script>
