@@ -114,7 +114,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 </style>
 <script>try{const c=new URLSearchParams(location.search).get("cert");if(c==="arch"||c==="assoc"||c==="dev")localStorage.setItem("rumbo_cert",JSON.stringify(c))}catch(e){}</script>
 <header class="top">
-  <button class="logo" data-go="inicio" aria-label="Portada de CertiClaude"><svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#D97757"/><path d="M8 22 L14 14 L18 18 L24 9" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2.6" fill="#FFFFFF"/></svg><span><b>CertiClaude</b><small>Rumbo a la certificación · Associate, Architect y Developer</small></span></button>
+  <button class="logo" data-go="inicio" aria-label="Portada de CertiClaude"><svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#D97757"/><path d="M8 22 L14 14 L18 18 L24 9" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2.6" fill="#FFFFFF"/></svg><span><b>CertiClaude</b><small>Rumbo a la certificación · Associate, Developer y Architect</small></span></button>
   <div class="sp"></div>
   <a class="tghost arc" href="/" title="Portada arcade y ranking">🕹 Arcade<span id="pchip"></span></a>
   <nav class="tnav" id="tnav"><button data-go="inicio">Inicio</button><button data-go="m1">Formación</button><button data-go="examen">Examen</button></nav>
@@ -163,7 +163,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 <main id="vHome">
   <section class="hero">
     <div>
-      <div class="kick">CertiClaude · Claude Certified Associate, Architect y Developer Foundations</div>
+      <div class="kick">CertiClaude · Claude Certified Associate, Developer y Architect Foundations</div>
       <h1>CertiClaude: rumbo a la certificación</h1>
       <p>Aprende tópico por tópico con la guía en láminas, pregúntale al tutor cuando algo no cierre y mide tu avance con preguntas como las del examen real.</p>
       <div class="cta"><button class="btn pri" id="startBtn">Empezar la formación</button><button class="btn ghost" data-go="examen">Ir al examen de práctica</button></div>
@@ -517,7 +517,7 @@ window.addEventListener("resize",()=>$("chatBtn").classList.toggle("hide",view!=
 function drawHome(){
   $("hPct").textContent=allPct()+" %";
   $("mods").innerHTML=TOPICS.map(t=>`<button class="mod" data-go="${t.id}"><span class="num">Tópico ${t.n} · ${slidesOf(t).length} láminas</span><h3>${esc(t.t)}</h3><span>${esc(t.d)}</span><div class="bar"><i style="width:${topicPct(t)}%"></i></div></button>`).join("")
-   +`<button class="mod exam" data-go="examen"><span class="num">Meta final</span><h3>Examen de práctica</h3><span>Associate, Architect y Developer: simulacros en inglés con cronómetro, escala 100–1000 y resultados por dominio.</span></button>`;
+   +`<button class="mod exam" data-go="examen"><span class="num">Meta final</span><h3>Examen de práctica</h3><span>Associate, Developer y Architect: simulacros en inglés con cronómetro, escala 100–1000 y resultados por dominio.</span></button>`;
   const pts=[[56,372],[142,342],[236,316],[130,256],[240,224],[362,246],[448,184],[344,130],[226,102],[336,44]];
   const done=TOPICS.map(t=>topicPct(t)>=100);
   let d=`M${pts[0][0]} ${pts[0][1]}`; for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];d+=` C${x0} ${(y0+y1)/2} ${x1} ${(y0+y1)/2} ${x1} ${y1}`}
@@ -675,8 +675,8 @@ function drawExamHome(){
   const fullNote=AR?"Sin cambios · 27/18/20/20/15":DV?"60 calificadas + 10 sin puntaje · 20/17/15/12/10/10/8/8":"60 calificadas + 10 sin puntaje · v1.1";
   $("examBox").innerHTML=`<div class="certs" role="tablist">
     <button class="${CERT==="assoc"?"on":""}" data-cert="assoc"><b>Associate</b><span>Foundations · ${Q.length} preguntas</span></button>
-    <button class="${AR?"on":""}" data-cert="arch"><b>Architect</b><span>Foundations · ${QA.length} preguntas</span></button>
     <button class="${DV?"on":""}" data-cert="dev"><b>Developer</b><span>Foundations v1.1 · ${QD().length} preguntas</span></button>
+    <button class="${AR?"on":""}" data-cert="arch"><b>Architect</b><span>Foundations · ${QA.length} preguntas</span></button>
   </div><div class="dom">Meta final · ${CERT_FULL[CERT]}</div><h2 style="font-size:clamp(28px,3.4vw,42px)">Examen de práctica</h2>
   <p class="lead" style="color:var(--soft);max-width:680px">${leadExtra}Simula el examen real: preguntas en inglés, cronómetro, escala de referencia 100–1000 (umbral 720) y sin ver respuestas hasta el final. Si una pregunta se te complica, el botón «Ver en español» muestra la traducción.</p>
   <div class="modes">
