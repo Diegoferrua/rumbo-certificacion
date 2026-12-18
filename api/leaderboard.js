@@ -24,18 +24,18 @@ const CPU_RIVALS = {
   },
   arch: {
     half: [
-      ["DiegoRey", 25, 1740, 2],
-      ["#theboss#", 23, 2040, 2],
-      ["SuperGirl", 22, 2340, 1],
-      ["PixelNinja", 20, 2580, 1],
-      ["RetroDev", 18, 2820, 1]
+      ["DiegoRey", 29, 1740, 2],
+      ["#theboss#", 27, 2040, 2],
+      ["SuperGirl", 25, 2340, 1],
+      ["PixelNinja", 23, 2580, 1],
+      ["RetroDev", 21, 2820, 1]
     ],
     full: [
-      ["DiegoRey", 49, 3660, 2],
-      ["#theboss#", 46, 4200, 2],
-      ["SuperGirl", 43, 4740, 1],
-      ["PixelNinja", 40, 5220, 1],
-      ["RetroDev", 36, 5640, 1]
+      ["DiegoRey", 57, 3660, 2],
+      ["#theboss#", 53, 4200, 2],
+      ["SuperGirl", 50, 4740, 1],
+      ["PixelNinja", 46, 5220, 1],
+      ["RetroDev", 42, 5640, 1]
     ]
   },
   dev: {

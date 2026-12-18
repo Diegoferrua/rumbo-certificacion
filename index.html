@@ -185,7 +185,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding:30px 16px 40px
     </div>
     <div class="twrap" id="btable"></div>
     <div class="recent" id="recent"></div>
-    <p class="rules"><b>Cómo se puntúa:</b> 100 puntos por respuesta correcta, bono de tiempo (+1 punto por cada 6 s sobrantes al acertar ≥ 60 %) y <b>premiación especial +500 pts</b> al alcanzar <b>720+</b> en la escala de referencia 100–1000. Para entrar al ranking el intento debe durar al menos 3 s por pregunta (105 s corto / 210 s completo en Associate y Developer; 90 s / 180 s en Architect). Cada tabla guarda tu mejor intento. Los puntajes marcados como <b>CPU</b> son rivales de referencia que se retiran automáticamente a medida que entran jugadores reales.</p>
+    <p class="rules"><b>Cómo se puntúa:</b> 100 puntos por respuesta correcta, bono de tiempo (+1 punto por cada 6 s sobrantes al acertar ≥ 60 %) y <b>premiación especial +500 pts</b> al alcanzar <b>720+</b> en la escala de referencia 100–1000. Para entrar al ranking el intento debe durar al menos 105 s en el simulacro corto (35 preguntas · 1 h) o 210 s en el completo (70 preguntas · 2 h). Cada tabla guarda tu mejor intento. Los puntajes marcados como <b>CPU</b> son rivales de referencia que se retiran automáticamente a medida que entran jugadores reales.</p>
   </section>
 
   <section class="crew" aria-labelledby="h-crew">
@@ -228,7 +228,7 @@ const lsGet=(k,d)=>{try{return localStorage.getItem(k)||d}catch{return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const fmtSecs=s=>{const m=Math.floor(s/60),r=s%60;return `${m}:${String(r).padStart(2,"0")}`};
 const CERT_LBL={assoc:"Associate",arch:"Architect",dev:"Developer"};
-const MODE_N={assoc:{half:35,full:70},dev:{half:35,full:70},arch:{half:30,full:60}};
+const MODE_N={assoc:{half:35,full:70},dev:{half:35,full:70},arch:{half:35,full:70}};
 let cert=lsGet("rumbo_board","assoc"), mode=lsGet("rumbo_bmode","half");
 if(!CERT_LBL[cert]) cert="assoc";
 function drawCab(){

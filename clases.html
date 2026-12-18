@@ -130,7 +130,7 @@ main{padding:clamp(14px,3vw,32px);min-width:0}
 <script>
 const $=id=>document.getElementById(id);
 let D="assoc", i=1;
-const src=(d,n)=>`/slides/${d}/${String(n).padStart(2,"0")}.jpg`;
+const src=(d,n)=>`/slides/${d}/${String(n).padStart(2,"0")}.jpg?v=2`;
 function setDrawer(open){
   $("drawer").classList.toggle("open",open);
   $("backdrop").classList.toggle("open",open);

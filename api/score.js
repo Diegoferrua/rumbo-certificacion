@@ -1,11 +1,11 @@
 import { cleanName, key, save, send, body, playerOf } from "./_store.js";
 
-// Official Dec 7, 2026 exam counts per certification:
-// Associate & Developer: 70 total (60 scored + 10 unscored) / 35 half; Architect: 60 / 30.
+// Official exam counts across all 3 certifications:
+// 70 total (60 scored + 10 unscored) in 120 min (full) / 35 in 60 min (half).
 export const EXAM_MODES = {
   assoc: { half: [35, 60], full: [70, 120] },
   dev: { half: [35, 60], full: [70, 120] },
-  arch: { half: [30, 60], full: [60, 120] }
+  arch: { half: [35, 60], full: [70, 120] }
 };
 
 // Reference 100-1000 scaled score (passing threshold = 720).
