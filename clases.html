@@ -56,10 +56,11 @@ main{padding:clamp(14px,3vw,32px);min-width:0}
 .meta{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
 .meta h1{font-size:clamp(17px,2.4vw,24px);margin:0;line-height:1.3}
 .meta span{color:var(--soft);font-size:14px;white-space:nowrap;margin-left:auto}
-.stage{background:var(--stage-bg);border-radius:14px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 18px 40px var(--stage-sh)}
+.stage{position:relative;background:var(--stage-bg);border-radius:14px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 18px 40px var(--stage-sh);cursor:zoom-in}
 .stage img{width:100%;height:100%;object-fit:contain;display:block}
+.stage .fs-hint{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:9px;background:rgba(15,23,38,.72);color:#f6f3ec;border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;font-size:16px;pointer-events:none;backdrop-filter:blur(4px)}
 .ctrl{display:flex;gap:10px;margin:14px 0;align-items:center;flex-wrap:wrap}
-.btn{font:600 15px Inter,system-ui,sans-serif;padding:0 16px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.btn{font:600 15px Inter,system-ui,sans-serif;padding:0 16px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.pri{background:var(--terra);border-color:var(--terra);color:#fff}
 .btn:disabled{opacity:.4;cursor:default}
 .khint{color:var(--soft);font-size:13px;margin-left:auto}
@@ -70,6 +71,29 @@ main{padding:clamp(14px,3vw,32px);min-width:0}
 .play{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .play p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.5}
 .play a{margin-left:auto;font:11px "Press Start 2P",monospace;background:var(--terra);color:#fff;text-decoration:none;padding:0 16px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;white-space:nowrap}
+.fs-view{position:fixed;inset:0;z-index:200;background:#000;color:#f6f3ec;display:none;flex-direction:column;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.fs-view.open{display:flex}
+.fs-top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));background:linear-gradient(to bottom,rgba(0,0,0,.82),rgba(0,0,0,.38) 72%,transparent);transition:opacity .2s ease}
+.fs-info{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.fs-cnt{font:700 12px/1 ui-monospace,Menlo,monospace;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 10px;white-space:nowrap;flex:none}
+.fs-ttl{font:600 13.5px/1.25 Inter,system-ui,sans-serif;color:rgba(246,243,236,.92);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-acts{display:flex;align-items:center;gap:6px;flex:none}
+.fs-b{font:600 13px Inter,system-ui,sans-serif;min-height:40px;min-width:40px;padding:0 11px;border-radius:10px;border:1px solid rgba(255,255,255,.24);background:rgba(15,23,38,.74);color:#f6f3ec;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;backdrop-filter:blur(6px)}
+.fs-b:hover{border-color:var(--accent)}
+.fs-b[aria-pressed="true"]{background:var(--accent);color:#141413;border-color:var(--accent)}
+.fs-b.fs-x{font-size:16px;padding:0;width:40px}
+.fs-body{position:relative;flex:1;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fs-box{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fs-box img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;pointer-events:none}
+.fs-view.rot .fs-box{position:fixed;top:50%;left:50%;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center}
+.fs-view.zoom .fs-box{overflow:auto;-webkit-overflow-scrolling:touch;align-items:flex-start;justify-content:flex-start;touch-action:pan-x pan-y}
+.fs-view.zoom .fs-box img{max-width:none;max-height:none;width:175%;height:auto;flex:none;margin:auto}
+.fs-arrow{position:fixed;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:68px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(15,23,38,.58);color:#f6f3ec;font-size:32px;line-height:1;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);transition:opacity .2s ease,background .15s ease}
+.fs-arrow:hover:not(:disabled){background:rgba(15,23,38,.86)}
+.fs-arrow:disabled{opacity:.22;cursor:default}
+.fs-prev{left:max(10px,env(safe-area-inset-left))}
+.fs-next{right:max(10px,env(safe-area-inset-right))}
+.fs-view.hud-off .fs-hud{opacity:0;pointer-events:none}
 @media (max-width:900px){
   .wrap{grid-template-columns:minmax(0,1fr)}
   .idx-btn{display:inline-flex}
@@ -79,15 +103,20 @@ main{padding:clamp(14px,3vw,32px);min-width:0}
   .aside-h{display:flex}
 }
 @media (max-width:640px){
-  header{position:static}
-  .decks{margin-left:0;width:100%;order:3}
-  .decks button{flex:1 1 auto}
+  header{position:static;padding:10px 12px;gap:8px}
+  header nav{gap:6px}
+  .nb{padding:0 10px;font-size:13px}
+  .decks{margin-left:0;width:100%;order:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .decks button{flex:none;width:100%;padding:0 4px;font-size:clamp(8px,2.3vw,10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ctrl .btn{flex:1 1 130px}
+  #fsOpen{flex-basis:100%}
   .khint{display:none}
   .strip button{width:96px}
   .play a{margin-left:0;width:100%}
+  .fs-b{padding:0 9px;font-size:12px}
+  .fs-arrow{width:40px;height:58px;font-size:28px}
 }
-@media (prefers-reduced-motion:reduce){aside{transition:none}}
+@media (prefers-reduced-motion:reduce){aside,.fs-top,.fs-arrow{transition:none}}
 </style>
 </head>
 <body>
@@ -116,20 +145,43 @@ main{padding:clamp(14px,3vw,32px);min-width:0}
       <span class="sec-cur" id="secCur"></span>
     </div>
     <div class="meta"><h1 id="title"></h1><span id="count"></span></div>
-    <div class="stage"><img id="img" alt=""></div>
+    <div class="stage" id="stage" title="Toca para pantalla completa"><img id="img" alt=""><span class="fs-hint" aria-hidden="true">⛶</span></div>
     <div class="ctrl">
       <button type="button" class="btn" id="prev">← Anterior</button>
       <button type="button" class="btn pri" id="next">Siguiente →</button>
-      <span class="khint">Usa ← → del teclado</span>
+      <button type="button" class="btn" id="fsOpen" aria-label="Abrir lámina en pantalla completa">⛶ Pantalla completa</button>
+      <span class="khint">← → navegar · F pantalla completa</span>
     </div>
     <div class="strip" id="strip" aria-label="Miniaturas de la sección"></div>
     <div class="play"><p id="playTxt"></p><a id="playLink" href="#">▶ PRACTICAR</a></div>
   </main>
 </div>
+<div id="fsView" class="fs-view" role="dialog" aria-modal="true" aria-label="Lámina en pantalla completa" aria-hidden="true">
+  <div class="fs-hud fs-top">
+    <div class="fs-info">
+      <span class="fs-cnt" id="fsCnt"></span>
+      <span class="fs-ttl" id="fsTtl"></span>
+    </div>
+    <div class="fs-acts">
+      <button type="button" class="fs-b" id="fsRot" aria-pressed="false" title="Rotar a horizontal">↻ Rotar</button>
+      <button type="button" class="fs-b" id="fsZoom" aria-pressed="false" title="Alternar zoom">🔍 1×</button>
+      <button type="button" class="fs-b fs-x" id="fsClose" aria-label="Cerrar pantalla completa">✕</button>
+    </div>
+  </div>
+  <div class="fs-body" id="fsBody">
+    <div class="fs-box" id="fsBox">
+      <img id="fsImg" alt="">
+    </div>
+  </div>
+  <button type="button" class="fs-hud fs-arrow fs-prev" id="fsPrev" aria-label="Lámina anterior">‹</button>
+  <button type="button" class="fs-hud fs-arrow fs-next" id="fsNext" aria-label="Lámina siguiente">›</button>
+</div>
 <script src="/decks.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let D="assoc", i=1;
+let fsOpen=false, fsRotOn=false, fsZoomOn=false, fsTrigger=null, fsEnteredNative=false;
+let fsTapTimer=null, fsLastTap=0, fsSuppressClickUntil=0, fsTouch=null;
 const src=(d,n)=>`/slides/${d}/${String(n).padStart(2,"0")}.jpg?v=2`;
 function setDrawer(open){
   $("drawer").classList.toggle("open",open);
@@ -140,6 +192,91 @@ const QCOUNT={assoc:100,arch:200,dev:200};
 function parse(){
   const m=location.hash.match(/^#(assoc|arch|dev)(?:[-/](\d+))?$/);
   if(m){D=m[1];i=Math.min(Math.max(+(m[2]||1),1),DECKS[D].titles.length)}
+}
+function syncFs(){
+  if(!fsOpen)return;
+  const k=DECKS[D], n=k.titles.length, ttl=k.titles[i-1]||k.name;
+  $("fsImg").src=src(D,i); $("fsImg").alt=ttl;
+  $("fsTtl").textContent=ttl;
+  $("fsCnt").textContent=`${i} / ${n}`;
+  $("fsPrev").disabled=i===1;
+  $("fsNext").disabled=i===n;
+  if(fsZoomOn)centerFsZoom();
+}
+function syncFsRotVis(){
+  const landscape=window.innerWidth>window.innerHeight;
+  $("fsRot").hidden=landscape;
+  if(landscape&&fsRotOn)setFsRot(false);
+}
+function setFsRot(on){
+  fsRotOn=Boolean(on)&&window.innerWidth<=window.innerHeight;
+  $("fsView").classList.toggle("rot",fsRotOn);
+  $("fsRot").setAttribute("aria-pressed",String(fsRotOn));
+  if(fsZoomOn)centerFsZoom();
+}
+function centerFsZoom(){
+  requestAnimationFrame(()=>{
+    const box=$("fsBox");
+    if(!box)return;
+    box.scrollLeft=Math.max(0,(box.scrollWidth-box.clientWidth)/2);
+    box.scrollTop=Math.max(0,(box.scrollHeight-box.clientHeight)/2);
+  });
+}
+function setFsZoom(on){
+  fsZoomOn=Boolean(on);
+  $("fsView").classList.toggle("zoom",fsZoomOn);
+  $("fsZoom").setAttribute("aria-pressed",String(fsZoomOn));
+  $("fsZoom").textContent=fsZoomOn?"🔍 1.75×":"🔍 1×";
+  if(fsZoomOn)centerFsZoom();
+  else{$("fsBox").scrollLeft=0;$("fsBox").scrollTop=0}
+}
+function openFs(trigger){
+  if(fsOpen)return;
+  setDrawer(false);
+  fsOpen=true;
+  fsTrigger=trigger||document.activeElement;
+  fsEnteredNative=false;
+  const v=$("fsView");
+  v.classList.add("open");
+  v.classList.remove("hud-off");
+  v.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  setFsZoom(false);
+  setFsRot(false);
+  syncFsRotVis();
+  syncFs();
+  try{
+    const req=v.requestFullscreen?.()||v.webkitRequestFullscreen?.();
+    if(req&&typeof req.then==="function"){
+      req.then(()=>{
+        fsEnteredNative=true;
+        try{screen.orientation?.lock?.("landscape")?.catch?.(()=>{})}catch{}
+      }).catch(()=>{});
+    }
+  }catch{}
+  try{$("fsClose").focus({preventScroll:true})}catch{}
+}
+function closeFs(fromFsChange){
+  if(!fsOpen)return;
+  fsOpen=false;
+  clearTimeout(fsTapTimer); fsTapTimer=null; fsLastTap=0;
+  const v=$("fsView");
+  v.classList.remove("open","rot","zoom","hud-off");
+  v.setAttribute("aria-hidden","true");
+  fsRotOn=false; fsZoomOn=false;
+  $("fsRot").setAttribute("aria-pressed","false");
+  $("fsZoom").setAttribute("aria-pressed","false");
+  $("fsZoom").textContent="🔍 1×";
+  document.body.style.overflow="";
+  try{screen.orientation?.unlock?.()}catch{}
+  if(!fromFsChange&&document.fullscreenElement===v){
+    try{document.exitFullscreen?.().catch?.(()=>{})}catch{}
+  }
+  if(fsTrigger&&fsTrigger.isConnected){try{fsTrigger.focus({preventScroll:true})}catch{}}
+  fsTrigger=null;
+}
+function toggleFsHud(){
+  if(fsOpen)$("fsView").classList.toggle("hud-off");
 }
 function draw(){
   const k=DECKS[D], n=k.titles.length, sec=k.secs.find(s=>i>=s.from&&i<=s.to)||k.secs[0];
@@ -155,10 +292,67 @@ function draw(){
   $("playLink").href=`/practica.html?cert=${D}#examen`;
   if(i<n){new Image().src=src(D,i+1)}
   history.replaceState(null,"",`#${D}-${i}`);
+  syncFs();
 }
-function go(n){i=n;draw();window.scrollTo({top:0})}
+function go(n){i=n;draw();if(!fsOpen)window.scrollTo({top:0})}
 $("prev").onclick=()=>i>1&&go(i-1);
 $("next").onclick=()=>i<DECKS[D].titles.length&&go(i+1);
+$("fsPrev").onclick=()=>i>1&&go(i-1);
+$("fsNext").onclick=()=>i<DECKS[D].titles.length&&go(i+1);
+$("fsOpen").onclick=()=>openFs($("fsOpen"));
+$("stage").onclick=()=>openFs($("fsOpen"));
+$("fsClose").onclick=()=>closeFs(false);
+$("fsRot").onclick=()=>setFsRot(!fsRotOn);
+$("fsZoom").onclick=()=>setFsZoom(!fsZoomOn);
+$("fsBody").addEventListener("touchstart",e=>{
+  if(e.touches.length!==1){fsTouch={multi:true};return}
+  const t=e.touches[0];
+  fsTouch={x:t.clientX,y:t.clientY,t:Date.now(),multi:false};
+},{passive:true});
+$("fsBody").addEventListener("touchend",e=>{
+  if(!fsTouch||fsTouch.multi){fsTouch=null;return}
+  const t=e.changedTouches[0];
+  if(!t){fsTouch=null;return}
+  const dx=t.clientX-fsTouch.x, dy=t.clientY-fsTouch.y, dt=Date.now()-fsTouch.t;
+  fsTouch=null;
+  if(!fsZoomOn){
+    const along=fsRotOn?dy:dx, cross=fsRotOn?dx:dy;
+    if(Math.abs(along)>45&&Math.abs(along)>Math.abs(cross)*1.2){
+      fsSuppressClickUntil=Date.now()+400;
+      if(along<0){if(i<DECKS[D].titles.length)go(i+1)}
+      else{if(i>1)go(i-1)}
+      return;
+    }
+  }
+  if(Math.hypot(dx,dy)<12&&dt<350){
+    fsSuppressClickUntil=Date.now()+400;
+    const now=Date.now();
+    if(now-fsLastTap<280){
+      clearTimeout(fsTapTimer); fsTapTimer=null; fsLastTap=0;
+      setFsZoom(!fsZoomOn);
+    }else{
+      fsLastTap=now;
+      fsTapTimer=setTimeout(()=>{fsTapTimer=null;toggleFsHud()},240);
+    }
+  }
+},{passive:true});
+$("fsBody").addEventListener("click",()=>{
+  if(Date.now()<fsSuppressClickUntil)return;
+  const now=Date.now();
+  if(now-fsLastTap<280){
+    clearTimeout(fsTapTimer); fsTapTimer=null; fsLastTap=0;
+    setFsZoom(!fsZoomOn);
+  }else{
+    fsLastTap=now;
+    fsTapTimer=setTimeout(()=>{fsTapTimer=null;toggleFsHud()},240);
+  }
+});
+document.addEventListener("fullscreenchange",()=>{
+  if(document.fullscreenElement===$("fsView"))fsEnteredNative=true;
+  else if(fsOpen&&fsEnteredNative)closeFs(true);
+});
+window.addEventListener("resize",()=>{if(fsOpen)syncFsRotVis()});
+window.addEventListener("orientationchange",()=>{if(fsOpen)syncFsRotVis()});
 $("secs").onclick=e=>{const b=e.target.closest("[data-j]");if(b){setDrawer(false);go(DECKS[D].secs[+b.dataset.j].from)}};
 $("strip").onclick=e=>{const b=e.target.closest("[data-n]");if(b){i=+b.dataset.n;draw()}};
 $("openIdx").onclick=()=>setDrawer(!$("drawer").classList.contains("open"));
@@ -166,10 +360,12 @@ $("closeIdx").onclick=()=>setDrawer(false);
 $("backdrop").onclick=()=>setDrawer(false);
 document.querySelectorAll(".decks button").forEach(b=>b.onclick=()=>{D=b.dataset.d;setDrawer(false);go(1)});
 document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&fsOpen){closeFs(false);return}
   if(e.key==="Escape"&&$("drawer").classList.contains("open")){setDrawer(false);$("openIdx").focus();return}
   if(e.altKey||e.metaKey||e.ctrlKey)return;
   const tag=document.activeElement?.tagName;
   if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||document.activeElement?.isContentEditable)return;
+  if(e.key==="f"||e.key==="F"){e.preventDefault();fsOpen?closeFs(false):openFs($("fsOpen"));return}
   if(e.key==="ArrowRight")$("next").click();
   if(e.key==="ArrowLeft")$("prev").click();
 });
